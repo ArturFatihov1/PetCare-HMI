@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — вход в демо-прототип</title>
+  <meta name="description" content="PetCare — сервис онлайн-заказа услуг по уходу за домашними животными. Демо-прототип по практикам 5–7.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page" data-page="auth">
+  <header class="auth-header">
+    <div class="auth-header__inner">
+      <a class="brand" href="index.html" aria-label="PetCare — на главную">
+        <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+        <span class="brand__text">
+          <span class="brand__name">PetCare</span>
+          <span class="brand__sub">уход за питомцами</span>
+        </span>
+      </a>
+      <div class="auth-links">
+        <a href="#" data-demo-action="PetCare — учебный сервис онлайн-заказа услуг по уходу за домашними животными.">О сервисе</a>
+        <a href="#" data-demo-action="Помощь: support@petcare.ru · ежедневно 08:00–22:00.">Помощь</a>
+        <span class="lang-chip">RU <i class="icon i-chevron" aria-hidden="true"></i></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-grid">
+      <section class="auth-brand" aria-labelledby="auth-brand-title">
+        <i class="icon i-paw auth-brand__paw" aria-hidden="true"></i>
+        <div class="eyebrow">PetCare · ПЧМИ · практика 7</div>
+        <h1 id="auth-brand-title">Забота о питомце — без лишних хлопот</h1>
+        <p class="auth-brand__lead">
+          Выгул, груминг, дрессировка и ветеринарная помощь от проверенных исполнителей.
+          Выберите услугу, оплатите онлайн и следите за заказом в одном месте.
+        </p>
+        <ul class="check-list">
+          <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> Проверенные исполнители</li>
+          <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> Онлайн-оплата и гарантия возврата</li>
+          <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> Поддержка и споры 24/7</li>
+        </ul>
+        <div class="auth-brand__meta">
+          <span><i class="icon i-shield" aria-hidden="true"></i> Безопасная оплата</span>
+          <span><i class="icon i-clock" aria-hidden="true"></i> Ответ поддержки до 1 часа</span>
+        </div>
+        <div class="auth-brand__pet">
+          <span class="avatar">АФ</span>
+          <span>
+            <strong>Анна и Чипси</strong>
+            <small>владелец питомца · хаски, 4 года</small>
+          </span>
+          <span class="chip">2 заказа</span>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-labelledby="auth-card-title">
+        <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Вход и регистрация">
+          <button type="button" class="is-active" data-auth-tab="login" role="tab" aria-selected="true">Вход</button>
+          <button type="button" data-auth-tab="register" role="tab" aria-selected="false">Регистрация</button>
+        </div>
+
+        <div data-auth-panel="login">
+          <h2 id="auth-card-title">Вход в демо-прототип</h2>
+          <p class="auth-card__lead">
+            Введите код доступа — откроется экран соответствующей роли.
+            Данные не отправляются на сервер, база данных не используется.
+          </p>
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="field">
+              <label for="access-code">Код доступа</label>
+              <div class="code-entry">
+                <input class="code-input" id="access-code" name="code" type="text" inputmode="numeric" maxlength="1" placeholder="1" aria-describedby="code-hint" autofocus>
+                <button class="btn btn--primary btn--lg" type="submit">Войти <i class="icon i-arrow" aria-hidden="true"></i></button>
+              </div>
+              <p class="hint" id="code-hint">1 — владелец питомца · 2 — исполнитель · 3 — техподдержка · 4 — администратор</p>
+              <div class="auth-error" id="login-error" hidden>
+                <i class="icon i-alert" aria-hidden="true"></i>
+                Такого кода нет. Введите одну цифру от 1 до 4.
+              </div>
+            </div>
+          </form>
+
+          <div class="auth-divider">или выберите демо-аккаунт</div>
+          <div class="demo-grid">
+            <button type="button" class="demo-card" data-login-code="1">
+              <span class="demo-card__num">1</span>
+              <span class="demo-card__text"><strong>Владелец питомца</strong><small>Анна Ф. · Чипси</small></span>
+              <i class="icon i-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="demo-card" data-login-code="2">
+              <span class="demo-card__num">2</span>
+              <span class="demo-card__text"><strong>Исполнитель</strong><small>Марат С. · выгул</small></span>
+              <i class="icon i-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="demo-card" data-login-code="3">
+              <span class="demo-card__num">3</span>
+              <span class="demo-card__text"><strong>Техподдержка</strong><small>очередь обращений</small></span>
+              <i class="icon i-arrow" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="demo-card" data-login-code="4">
+              <span class="demo-card__num">4</span>
+              <span class="demo-card__text"><strong>Администратор</strong><small>Дина А. · справочники</small></span>
+              <i class="icon i-arrow" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="auth-note">
+            Демо-режим: переходы выполняются между статическими HTML-страницами.
+            Пароль не запрашивается — роль определяется кодом. <a href="#" id="forgot-password">Забыли пароль?</a>
+          </p>
+          <div class="auth-benefits" aria-label="Возможности сервиса">
+            <span class="chip chip--blue">Оплата онлайн</span>
+            <span class="chip chip--green">Проверенные исполнители</span>
+            <span class="chip chip--amber">Возврат средств</span>
+            <span class="chip chip--violet">Поддержка 24/7</span>
+          </div>
+        </div>
+
+        <div data-auth-panel="register" hidden>
+          <h2>Создать аккаунт</h2>
+          <p class="auth-card__lead">Выберите роль, заполните данные и подтвердите email. Пароль — не короче 8 символов.</p>
+          <form class="auth-form" id="register-form">
+            <div class="reg-grid">
+              <div class="field">
+                <label for="reg-role">Роль</label>
+                <select class="select" id="reg-role" required>
+                  <option value="owner">Владелец питомца</option>
+                  <option value="executor">Исполнитель</option>
+                  <option value="support">Техподдержка</option>
+                  <option value="admin">Администратор</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reg-name">Имя и фамилия</label>
+                <input class="input" id="reg-name" name="name" type="text" placeholder="Анна Фатихова" required>
+              </div>
+              <div class="field full">
+                <label for="reg-email">Email</label>
+                <input class="input" id="reg-email" name="email" type="email" placeholder="user@mail.ru" required>
+                <p class="hint">На этот адрес придёт код подтверждения (в демо — любой).</p>
+              </div>
+              <div class="field">
+                <label for="reg-password">Пароль</label>
+                <input class="input" id="reg-password" name="password" type="password" placeholder="Минимум 8 символов" minlength="8" required>
+              </div>
+              <div class="field">
+                <label for="reg-city">Город</label>
+                <input class="input" id="reg-city" name="city" type="text" placeholder="Уфа">
+              </div>
+              <label class="check full">
+                <input type="checkbox" required>
+                <span>Согласен с условиями сервиса и обработкой персональных данных<br><small>Демо-прототип, данные никуда не отправляются.</small></span>
+              </label>
+              <div class="full">
+                <button class="btn btn--primary btn--lg btn--block" type="submit">Создать аккаунт <i class="icon i-arrow" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </form>
+          <p class="auth-note">Уже есть аккаунт? Переключитесь на вкладку «Вход» и введите демо-код.</p>
+        </div>
+
+        <div data-auth-panel="confirm" hidden>
+          <div class="confirm-box">
+            <div>
+              <h2>Подтвердите email</h2>
+              <p class="auth-card__lead">Код отправлен на <strong id="confirm-email">user@mail.ru</strong>. В демо можно ввести любые 4 цифры.</p>
+            </div>
+            <form id="confirm-form" novalidate>
+              <div class="field">
+                <span class="field-label">Код из письма</span>
+                <div class="code-boxes">
+                  <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 1">
+                  <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 2">
+                  <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 3">
+                  <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 4">
+                </div>
+                <div class="auth-error" id="confirm-error" hidden><i class="icon i-alert" aria-hidden="true"></i> Введите все четыре цифры.</div>
+              </div>
+              <div class="row mt-14">
+                <button class="btn btn--primary" type="submit">Подтвердить</button>
+                <button class="btn btn--secondary" type="button" id="change-email">Изменить email</button>
+              </div>
+            </form>
+            <div class="auth-divider">письмо не приходит?</div>
+            <div class="row row--between">
+              <button class="link-btn" type="button" id="resend-code">Отправить код повторно</button>
+              <span class="small muted" id="resend-note">повторно через 01:32</span>
+            </div>
+            <p class="auth-note">Проверьте папку «Спам» и правильность адреса. Не получается? Напишите в поддержку.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="statusbar" id="statusbar" data-state="info" role="status" aria-live="polite">
+    <div class="statusbar__inner">
+      <span class="statusbar__label">Статусная строка · Б6.5</span>
+      <span class="statusbar__dot" aria-hidden="true"></span>
+      <span class="statusbar__msg" id="status-message">Демо-режим: для входа введите код 1–4 или выберите аккаунт.</span>
+      <div class="statusbar__actions">
+        <button type="button" data-status-retry>Повторить</button>
+        <button type="button" class="statusbar__close" data-status-close aria-label="Скрыть статусную строку"><i class="icon i-x" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/logger.js" defer></script>
+  <script src="js/core.js" defer></script>
+</body>
+</html>
