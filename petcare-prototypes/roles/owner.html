@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — прототип экрана владельца</title>
+  <link rel="stylesheet" href="../../website/css/styles.css">
+  <link rel="stylesheet" href="roles.css">
+</head>
+<body class="role-page" data-role="owner" data-variant="1">
+  <div class="proto-switch" aria-label="Вариант компоновки">
+    <span>Вариант</span>
+    <a href="?v=1" data-variant-link="1">1</a>
+    <a href="?v=2" data-variant-link="2">2</a>
+    <a href="?v=3" data-variant-link="3">3</a>
+  </div>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#">
+          <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+          <span class="brand__text">
+            <span class="brand__name">PetCare</span>
+            <span class="brand__sub">уход за питомцами</span>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Основная навигация">
+          <a href="#" class="is-active">Каталог услуг</a>
+          <a href="#">Мои заказы</a>
+          <a href="#">Поддержка</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn" type="button" aria-label="Уведомления">
+            <i class="icon i-bell" aria-hidden="true"></i>
+            <span class="badge-count">2</span>
+          </button>
+          <button class="user-chip" type="button" aria-label="Профиль">
+            <span class="avatar">АФ</span>
+            <span class="user-chip__text"><span class="user-chip__name">Анна Ф.</span><span class="user-chip__role">Владелец питомца</span></span>
+            <i class="icon i-chevron" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" aria-label="Меню владельца">
+        <div class="sidebar__profile">
+          <span class="avatar avatar--lg">АФ</span>
+          <div class="grow">
+            <div class="sidebar__name">Анна Ф.</div>
+            <div class="sidebar__role">Владелец питомца · 2 питомца</div>
+          </div>
+        </div>
+        <nav class="side-nav" aria-label="Разделы кабинета">
+          <a href="#" class="is-active"><i class="icon i-paw" aria-hidden="true"></i> Каталог услуг <span class="fn">Ф2</span></a>
+          <a href="#"><i class="icon i-file" aria-hidden="true"></i> Мои заказы <span class="fn">Ф5</span></a>
+          <a href="#"><i class="icon i-chat" aria-hidden="true"></i> Поддержка <span class="fn">Ф7</span></a>
+        </nav>
+        <div class="side-note">
+          <strong>Мои питомцы</strong>
+          Чипси · хаски, 4 года<br>
+          Мурка · кошка, 2 года
+        </div>
+        <div class="sidebar__footer">
+          <a href="#"><i class="icon i-user" aria-hidden="true"></i> Профиль</a>
+          <a href="#"><i class="icon i-logout" aria-hidden="true"></i> Выход</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="view tint-blue is-active" aria-labelledby="catalog-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б1 · Управление заказом · Ф2</div>
+              <h1 id="catalog-title">Каталог услуг</h1>
+              <p>Проверенные исполнители рядом с вами: выгул, груминг, дрессировка и ветпомощь. Выберите услугу и оформите заказ.</p>
+            </div>
+            <div class="view-head__actions">
+              <a class="btn btn--secondary" href="#">Мои заказы <i class="icon i-arrow" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="content-col">
+            <div class="toolbar" role="search" aria-label="Фильтры каталога">
+              <div class="search">
+                <i class="icon i-search" aria-hidden="true"></i>
+                <input class="input" type="search" placeholder="Поиск услуги…" aria-label="Поиск услуги">
+              </div>
+              <select class="select" aria-label="Категория">
+                <option>Категория</option>
+                <option>Выгул</option>
+                <option>Груминг</option>
+                <option>Дрессировка</option>
+                <option>Ветпомощь</option>
+              </select>
+              <select class="select" aria-label="Район">
+                <option>Район</option>
+                <option>Ленинский</option>
+                <option>Кировский</option>
+              </select>
+              <span class="toolbar__spacer"></span>
+              <span class="toolbar__meta">Сортировка: по рейтингу</span>
+            </div>
+
+            <div class="service-grid">
+              <article class="service-card sc1">
+                <div class="service-card__art" style="--art:#dcebf8;--art-ink:#225f8f">
+                  <span class="chip service-card__tag">Выгул</span>
+                  <span class="service-card__icon"><i class="icon i-paw" aria-hidden="true"></i></span>
+                </div>
+                <div class="service-card__body">
+                  <h3>Выгул собаки</h3>
+                  <div class="service-card__provider">
+                    <span class="avatar avatar--green">ИП</span>
+                    <span class="name">Иван П.</span>
+                    <span class="rating-line"><span class="stars">★★★★★</span><span class="num">4.9</span></span>
+                  </div>
+                  <div class="service-card__foot">
+                    <span class="price">500 ₽ <small>/ час</small></span>
+                    <button class="btn btn--primary btn--sm" type="button">Заказать</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="service-card sc2">
+                <div class="service-card__art" style="--art:#fbeccd;--art-ink:#8a641c">
+                  <span class="chip service-card__tag">Груминг</span>
+                  <span class="service-card__icon"><i class="icon i-scissors" aria-hidden="true"></i></span>
+                </div>
+                <div class="service-card__body">
+                  <h3>Груминг</h3>
+                  <div class="service-card__provider">
+                    <span class="avatar avatar--amber">МК</span>
+                    <span class="name">Мария К.</span>
+                    <span class="rating-line"><span class="stars">★★★★☆</span><span class="num">4.7</span></span>
+                  </div>
+                  <div class="service-card__foot">
+                    <span class="price">от 1 500 ₽</span>
+                    <button class="btn btn--primary btn--sm" type="button">Заказать</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="service-card sc3">
+                <div class="service-card__art" style="--art:#dcefe0;--art-ink:#2f6b42">
+                  <span class="chip service-card__tag">Дрессировка</span>
+                  <span class="service-card__icon"><i class="icon i-graduation" aria-hidden="true"></i></span>
+                </div>
+                <div class="service-card__body">
+                  <h3>Дрессировка</h3>
+                  <div class="service-card__provider">
+                    <span class="avatar avatar--violet">ОТ</span>
+                    <span class="name">Ольга Т.</span>
+                    <span class="rating-line"><span class="stars">★★★★★</span><span class="num">5.0</span></span>
+                  </div>
+                  <div class="service-card__foot">
+                    <span class="price">700 ₽ <small>/ занятие</small></span>
+                    <button class="btn btn--primary btn--sm" type="button">Заказать</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="service-card sc4">
+                <div class="service-card__art" style="--art:#f7ded8;--art-ink:#94463a">
+                  <span class="chip service-card__tag">Ветпомощь</span>
+                  <span class="service-card__icon"><i class="icon i-medical" aria-hidden="true"></i></span>
+                </div>
+                <div class="service-card__body">
+                  <h3>Ветпомощь</h3>
+                  <div class="service-card__provider">
+                    <span class="avatar avatar--rose">СД</span>
+                    <span class="name">Сергей Д.</span>
+                    <span class="rating-line"><span class="stars">★★★★☆</span><span class="num">4.6</span></span>
+                  </div>
+                  <div class="service-card__foot">
+                    <span class="price">1 200 ₽</span>
+                    <button class="btn btn--primary btn--sm" type="button">Заказать</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="catalog-meta">
+              <span>Показано 4 из 24 услуг · фильтры применяются к ленте</span>
+              <span>Проверенные исполнители · онлайн-оплата</span>
+            </div>
+          </div>
+
+          <aside class="rail-col" aria-label="Ближайший заказ и показатели">
+            <article class="next-order" aria-labelledby="next-order-title">
+              <span class="next-order__icon"><i class="icon i-paw" aria-hidden="true"></i></span>
+              <div class="next-order__body">
+                <div class="next-order__kicker">
+                  Ближайший заказ <span class="order-id">№128</span>
+                  <span class="badge badge--work">В работе</span>
+                </div>
+                <h2 id="next-order-title">Выгул собаки · Чипси, хаски</h2>
+                <div class="next-order__meta">
+                  <span><i class="icon i-calendar" aria-hidden="true"></i> Сегодня, 14:00–16:00</span>
+                  <span><i class="icon i-pin" aria-hidden="true"></i> ул. Ленина, 15</span>
+                  <span><i class="icon i-user" aria-hidden="true"></i> Иван П.</span>
+                </div>
+              </div>
+              <div class="next-order__actions">
+                <a class="btn btn--secondary btn--sm" href="#">Детали</a>
+                <a class="btn btn--primary btn--sm" href="#">Поддержка</a>
+              </div>
+            </article>
+
+            <div class="kpi-grid">
+              <div class="kpi kpi--blue"><div class="kpi__value">2</div><div class="kpi__label">активных заказа</div></div>
+              <div class="kpi kpi--green"><div class="kpi__value">18</div><div class="kpi__label">завершено</div></div>
+              <div class="kpi kpi--amber"><div class="kpi__value">4.9</div><div class="kpi__label">средний рейтинг</div></div>
+              <div class="kpi kpi--violet"><div class="kpi__value">24/7</div><div class="kpi__label">поддержка</div></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="roles.js" defer></script>
+</body>
+</html>

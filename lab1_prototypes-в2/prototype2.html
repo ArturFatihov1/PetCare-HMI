@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прототип 2 — одноколоночная секционная компоновка</title>
+<style>
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #f4f6f8; color: #333; line-height: 1.5; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+  }
+
+  header, footer {
+    grid-column: 1 / -1;
+    background: #2c3e50;
+    color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  nav { grid-column: 1 / -1; }
+  nav ul {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    background: #34495e;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+  nav a { color: #fff; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+
+  h1 { font-size: 22px; }
+  h2 { font-size: 18px; margin-bottom: 8px; }
+  h3 { font-size: 16px; margin-bottom: 6px; }
+  p { font-size: 14px; color: #555; }
+
+
+  /* --- Слой направляющих макетной сетки (вертикаль + горизонталь) --- */
+  .grid-overlay {
+    position: fixed;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 1200px;
+    height: 100vh;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .grid-overlay .col {
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0, transparent 31px,
+        rgba(52, 152, 219, 0.28) 31px, rgba(52, 152, 219, 0.28) 32px),
+      rgba(231, 76, 60, 0.10);
+    border-left: 1px dashed rgba(231, 76, 60, 0.55);
+    border-right: 1px dashed rgba(231, 76, 60, 0.55);
+  }
+  .grid-overlay .col span {
+    display: block;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(231, 76, 60, 0.8);
+    padding-top: 4px;
+  }
+  .grid-overlay.hidden { display: none; }
+
+  .grid-toggle {
+    position: fixed;
+    right: 16px; bottom: 16px;
+    z-index: 1000;
+    background: #2c3e50;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .grid-toggle:hover { background: #34495e; }
+
+  section { grid-column: 1 / -1; background: #fff; padding: 20px; border-radius: 8px; }
+  section.hero { background: #dce9f5; }
+  section.cta  { background: #f5e6dc; text-align: center; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
+  .card { background: #e8eef4; padding: 20px; border-radius: 8px; }
+
+  @media (max-width: 768px) {
+    .gallery { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+<div class="grid-overlay" id="gridOverlay">
+    <div class="col"><span>1</span></div>
+    <div class="col"><span>2</span></div>
+    <div class="col"><span>3</span></div>
+    <div class="col"><span>4</span></div>
+    <div class="col"><span>5</span></div>
+    <div class="col"><span>6</span></div>
+    <div class="col"><span>7</span></div>
+    <div class="col"><span>8</span></div>
+    <div class="col"><span>9</span></div>
+    <div class="col"><span>10</span></div>
+    <div class="col"><span>11</span></div>
+    <div class="col"><span>12</span></div>
+</div>
+<button class="grid-toggle" id="gridToggle" onclick="toggleGrid()">Скрыть сетку</button>
+<div class="container">
+  <header>
+    <h1>Лабораторная работа №5 — Прототип 2: одноколоночная секционная компоновка</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="prototype1.html">Прототип 1</a></li>
+      <li><a href="prototype2.html">Прототип 2</a></li>
+      <li><a href="prototype3.html">Прототип 3</a></li>
+    </ul>
+  </nav>
+  <section class="hero">
+    <h2>Hero-блок (12 колонок)</h2>
+    <p>Главное предложение сайта и призыв к действию. Секция занимает всю ширину контейнера.</p>
+  </section>
+  <section>
+    <h2>Галерея (4 + 4 + 4 колонки)</h2>
+    <div class="gallery">
+      <div class="card"><h3>Карточка 1</h3><p>Краткое описание.</p></div>
+      <div class="card"><h3>Карточка 2</h3><p>Краткое описание.</p></div>
+      <div class="card"><h3>Карточка 3</h3><p>Краткое описание.</p></div>
+    </div>
+  </section>
+  <section class="cta">
+    <h2>Призыв к действию (12 колонок)</h2>
+    <p>Кнопка «Заказать» / «Подписаться».</p>
+  </section>
+
+  <footer><p>Подвал сайта © 2026</p></footer>
+</div>
+<script>
+function toggleGrid() {
+  var o = document.getElementById('gridOverlay');
+  var b = document.getElementById('gridToggle');
+  o.classList.toggle('hidden');
+  b.textContent = o.classList.contains('hidden') ? 'Показать сетку' : 'Скрыть сетку';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — прототип экрана исполнителя</title>
+  <link rel="stylesheet" href="../../website/css/styles.css">
+  <link rel="stylesheet" href="roles.css">
+  <style>
+    .active-order .steps { grid-template-columns: repeat(3, 1fr); }
+  </style>
+</head>
+<body class="role-page" data-role="executor" data-variant="1">
+  <div class="proto-switch" aria-label="Вариант компоновки">
+    <span>Вариант</span>
+    <a href="?v=1" data-variant-link="1">1</a>
+    <a href="?v=2" data-variant-link="2">2</a>
+    <a href="?v=3" data-variant-link="3">3</a>
+  </div>
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#">
+          <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+          <span class="brand__text">
+            <span class="brand__name">PetCare</span>
+            <span class="brand__sub">уход за питомцами</span>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Основная навигация">
+          <a href="#" class="is-active">Лента заказов</a>
+          <a href="#">Мои услуги</a>
+          <a href="#">Баланс</a>
+          <a href="#">Поддержка</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn" type="button" aria-label="Уведомления">
+            <i class="icon i-bell" aria-hidden="true"></i>
+            <span class="badge-count">3</span>
+          </button>
+          <button class="user-chip" type="button" aria-label="Профиль">
+            <span class="avatar avatar--green">МС</span>
+            <span class="user-chip__text"><span class="user-chip__name">Марат С.</span><span class="user-chip__role">Исполнитель</span></span>
+            <i class="icon i-chevron" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" aria-label="Меню исполнителя">
+        <div class="sidebar__profile">
+          <span class="avatar avatar--lg avatar--green">МС</span>
+          <div class="grow">
+            <div class="sidebar__name">Марат С.</div>
+            <div class="sidebar__role">Исполнитель · с 11.2024</div>
+          </div>
+        </div>
+        <button class="verification-strip" type="button">
+          <i class="icon i-shield" aria-hidden="true"></i>
+          <span>Верификация: на проверке<br><strong>документы отправлены 14.10</strong></span>
+        </button>
+        <nav class="side-nav" aria-label="Разделы кабинета">
+          <a href="#" class="is-active"><i class="icon i-file" aria-hidden="true"></i> Лента заказов <span class="fn">Ф10</span></a>
+          <a href="#"><i class="icon i-paw" aria-hidden="true"></i> Мои услуги <span class="fn">Ф9</span></a>
+          <a href="#"><i class="icon i-wallet" aria-hidden="true"></i> Баланс <span class="fn">Ф12</span></a>
+          <a href="#"><i class="icon i-chat" aria-hidden="true"></i> Поддержка <span class="fn">Ф7</span></a>
+        </nav>
+        <div class="side-note side-note--green">
+          <strong>Доступно к выводу</strong>
+          12 400 ₽ · выплата 1–3 дня
+        </div>
+        <div class="sidebar__footer">
+          <a href="#"><i class="icon i-user" aria-hidden="true"></i> Профиль</a>
+          <a href="#"><i class="icon i-logout" aria-hidden="true"></i> Выход</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="view tint-green is-active" aria-labelledby="feed-title">
+          <div class="view-head">
+            <div>
+              <div class="eyebrow">Б2 · Работа с заказами · Ф10</div>
+              <h1 id="feed-title">Лента заказов</h1>
+              <p>Оплаченные заказы в ваших районах. Принимайте заказ, выполняйте его и отмечайте завершение — оплата зачислится на баланс.</p>
+            </div>
+            <div class="view-head__actions">
+              <button class="btn btn--secondary" type="button"><i class="icon i-shield" aria-hidden="true"></i> Верификация</button>
+            </div>
+          </div>
+
+          <div class="content-col">
+            <div class="toolbar" role="search" aria-label="Фильтры ленты">
+              <div class="search">
+                <i class="icon i-search" aria-hidden="true"></i>
+                <input class="input" type="search" placeholder="Поиск по заказу, питомцу, адресу…" aria-label="Поиск по заказам">
+              </div>
+              <select class="select" aria-label="Район"><option>Район</option><option>Ленинский</option><option>Кировский</option></select>
+              <select class="select" aria-label="Услуга"><option>Услуга</option><option>Выгул</option><option>Груминг</option><option>Ветпомощь</option></select>
+              <label class="switch"><input type="checkbox"> Только срочные</label>
+              <label class="switch"><input type="checkbox" checked> Мои районы</label>
+            </div>
+
+            <div class="active-order">
+              <div class="active-order__head">
+                <div>
+                  <h3>Активный заказ №128</h3>
+                  <p>Выгул собаки · Чипси · сегодня 14:00–16:00 · ул. Ленина, 15</p>
+                </div>
+                <span class="badge badge--work">В работе</span>
+              </div>
+              <div class="steps" aria-label="Статус активного заказа">
+                <div class="step is-done">Принят</div>
+                <div class="step is-current">В пути</div>
+                <div class="step">Выполнен</div>
+              </div>
+              <div class="active-order__foot">
+                <button class="btn btn--green" type="button"><i class="icon i-check" aria-hidden="true"></i> Отметить выполнение</button>
+              </div>
+            </div>
+
+            <div class="feed-list">
+              <article class="feed-card">
+                <span class="avatar feed-card__avatar avatar--amber">АФ</span>
+                <div class="feed-card__main">
+                  <div class="feed-card__title">Выгул: хаски Чипси, 2 часа <span class="badge badge--work">Срочный</span></div>
+                  <div class="feed-card__meta">
+                    <span><i class="icon i-pin" aria-hidden="true"></i> ул. Ленина, 15 · сегодня 14:00–16:00 · №128</span>
+                    <span><i class="icon i-user" aria-hidden="true"></i> Анна Ф.</span>
+                  </div>
+                </div>
+                <div class="feed-card__side">
+                  <span class="feed-card__price">1 000 ₽</span>
+                  <div class="feed-card__actions">
+                    <button class="btn btn--secondary btn--sm" type="button">Детали</button>
+                    <button class="btn btn--primary btn--sm" type="button">Принять</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="feed-card">
+                <span class="avatar feed-card__avatar avatar--violet">МК</span>
+                <div class="feed-card__main">
+                  <div class="feed-card__title">Груминг: пудель, стрижка</div>
+                  <div class="feed-card__meta">
+                    <span><i class="icon i-pin" aria-hidden="true"></i> ул. Гагарина, 3 · завтра 10:00 · №126</span>
+                    <span><i class="icon i-user" aria-hidden="true"></i> Мария К.</span>
+                  </div>
+                </div>
+                <div class="feed-card__side">
+                  <span class="feed-card__price">1 500 ₽</span>
+                  <div class="feed-card__actions">
+                    <button class="btn btn--secondary btn--sm" type="button">Детали</button>
+                    <button class="btn btn--primary btn--sm" type="button">Принять</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="feed-card">
+                <span class="avatar feed-card__avatar avatar--rose">СД</span>
+                <div class="feed-card__main">
+                  <div class="feed-card__title">Ветпомощь: кот, осмотр</div>
+                  <div class="feed-card__meta">
+                    <span><i class="icon i-pin" aria-hidden="true"></i> ул. Победы, 41 · 16.10, 09:00 · №124</span>
+                    <span><i class="icon i-user" aria-hidden="true"></i> Сергей Д.</span>
+                  </div>
+                </div>
+                <div class="feed-card__side">
+                  <span class="feed-card__price">1 200 ₽</span>
+                  <div class="feed-card__actions">
+                    <button class="btn btn--secondary btn--sm" type="button">Детали</button>
+                    <button class="btn btn--primary btn--sm" type="button">Принять</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="catalog-meta">
+              <span>Показано 3 из 12 доступных заказов · обновлено только что</span>
+              <span>Приём заказа доступен только верифицированным исполнителям</span>
+            </div>
+          </div>
+
+          <aside class="rail-col" aria-label="Баланс и верификация">
+            <div class="balance-card">
+              <div>
+                <div class="balance-card__label">Доступно к выводу</div>
+                <div class="balance-card__sum">12 400 ₽</div>
+                <div class="balance-card__hint">Минимум 500 ₽ · обработка 1–3 дня</div>
+              </div>
+              <div class="balance-actions">
+                <button class="btn btn--green" type="button"><i class="icon i-wallet" aria-hidden="true"></i> Вывести средства</button>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3>Верификация профиля</h3>
+              <p>Документы отправлены 14.10. Проверка занимает 1–3 рабочих дня, после неё заказы доступны без ограничений.</p>
+              <span class="badge badge--wait">На проверке</span>
+            </div>
+
+            <div class="info-card">
+              <h3>Правила выплат</h3>
+              <p>Вывод доступен после проверки профиля. Заявка обрабатывается 1–3 рабочих дня, история операций хранится в разделе «Баланс».</p>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="roles.js" defer></script>
+</body>
+</html>

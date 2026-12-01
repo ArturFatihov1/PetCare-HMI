@@ -1,0 +1,573 @@
+/* PetCare — лабораторная работа №1.
+   Экраны четырёх ролей на одной 12-колоночной сетке.
+   Контейнер 1560 px, поля 24 px, промежуток 20 px, вертикальный шаг 8 px.
+   Все обёртки раскрыты через display: contents / subgrid, поэтому
+   карточки, панели и таблицы стоят на общих линиях колонок. */
+
+/* ---------- Переключатель вариантов (служебный, не часть макета) ---------- */
+.proto-switch {
+  position: fixed; left: 16px; bottom: 16px; z-index: 300;
+  display: flex; align-items: center; gap: 4px; padding: 6px 8px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.97);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow);
+  font-size: 11px; line-height: 16px; color: var(--muted);
+}
+.proto-switch span { padding: 0 4px 0 6px; font-weight: 600; }
+.proto-switch a {
+  min-width: 27px; padding: 4px 7px; border-radius: 999px;
+  color: var(--ink-2); font-weight: 600; text-align: center;
+}
+.proto-switch a:hover { background: var(--surface-2); color: var(--ink); }
+.proto-switch a.is-active { background: var(--accent); color: #fff; }
+body.is-shot .proto-switch { display: none; }
+
+/* ---------- Общий вертикальный ритм ---------- */
+body.role-page { padding-bottom: 0; background: var(--page); font-size: 15px; line-height: 24px; }
+body.role-page h1, body.role-page h2, body.role-page h3,
+body.role-page h4, body.role-page p { margin: 0; }
+body.role-page ul, body.role-page ol { margin: 0; padding: 0; }
+
+/* ---------- Каркас на одной сетке ---------- */
+body.role-page .shell { min-height: 100vh; display: flex; flex-direction: column; }
+body.role-page .site-header {
+  position: sticky; top: 0; border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+body.role-page .site-header__inner {
+  max-width: 1560px; height: 80px; padding: 0 24px; gap: 20px;
+}
+body.role-page .brand { grid-column: 1 / 4; }
+body.role-page .top-nav {
+  grid-column: 4 / 10;
+  display: grid; grid-template-columns: subgrid; column-gap: 20px; row-gap: 0;
+  align-self: stretch; justify-content: initial;
+}
+body.role-page .top-nav .search { max-width: none !important; width: 100% !important; }
+body.role-page .top-nav a {
+  grid-column: span 2; display: flex; align-items: center; justify-content: center;
+  padding: 0 8px; height: 80px; border: 0; white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
+  font-size: 13px; line-height: 24px;
+}
+body.role-page .top-nav a.is-active { box-shadow: inset 0 -3px 0 var(--accent); }
+body.role-page .top-nav .search {
+  grid-column: 1 / 5; align-self: center; width: 100%; max-width: none; flex: none;
+}
+body.role-page .header-actions { grid-column: 10 / 13; justify-self: stretch; justify-content: flex-end; }
+body[data-role="executor"] .top-nav a { font-size: 12px; padding: 0 4px; }
+body[data-role="executor"] .top-nav a:nth-child(1),
+body[data-role="executor"] .top-nav a:nth-child(2) { grid-column: span 2; }
+body[data-role="executor"] .top-nav a:nth-child(3),
+body[data-role="executor"] .top-nav a:nth-child(4) { grid-column: span 1; }
+@media (max-width: 1240px) {
+  body[data-role="executor"] .top-nav { display: none; }
+}
+
+body.role-page .app-body {
+  width: 100%; max-width: 1560px; margin: 0 auto; padding: 24px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px; row-gap: 24px;
+  align-items: start; align-content: start; flex: 1;
+}
+body.role-page .sidebar {
+  grid-column: 1 / 4; position: sticky; top: 104px; min-width: 0;
+  padding: 0; overflow: hidden; border: 0; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+}
+body.role-page .main {
+  grid-column: 4 / 13; min-width: 0;
+  display: grid; grid-template-columns: subgrid;
+  column-gap: 20px; row-gap: 24px; align-content: start;
+}
+body.role-page .main--full { grid-column: 1 / -1; }
+body.role-page .view.is-active {
+  display: grid; grid-template-columns: subgrid; grid-column: 1 / -1;
+  column-gap: 20px; row-gap: 24px; align-items: start;
+}
+body.role-page .view { min-width: 0; }
+
+/* ---------- Шапка панели ---------- */
+body.role-page .view-head {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid; column-gap: 20px; row-gap: 0;
+  align-items: center; padding: 0; border: 0; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--tint-line, var(--line));
+}
+body.role-page .view-head > div:first-child { grid-column: 1 / 8; padding: 24px; min-width: 0; }
+body.role-page .view-head__actions {
+  grid-column: 8 / 10; padding: 24px 0; min-width: 0;
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+}
+body.role-page .view-head__actions .btn { width: 100%; }
+body.role-page .main--full .view-head > div:first-child { grid-column: 1 / 11; }
+body.role-page .main--full .view-head__actions { grid-column: 11 / 13; }
+body[data-variant="2"] .view-head > div:first-child,
+body[data-variant="3"] .view-head > div:first-child { grid-column: 1 / 11; }
+body[data-variant="2"] .view-head__actions,
+body[data-variant="3"] .view-head__actions { grid-column: 11 / 13; }
+body.role-page .view-head h1 { font-size: 28px; line-height: 40px; }
+body.role-page .view-head p { margin-top: 8px; max-width: 760px; font-size: 12px; line-height: 24px; }
+body.role-page .eyebrow { margin-bottom: 8px; font-size: 10px; line-height: 16px; }
+
+/* ---------- Контент и правая колонка ---------- */
+body.role-page .content-col { grid-column: 1 / 7; }
+body.role-page .rail-col { grid-column: 7 / 10; }
+body.role-page .content-col,
+body.role-page .rail-col {
+  min-width: 0; display: grid; grid-template-columns: subgrid;
+  column-gap: 20px; row-gap: 24px; align-content: start;
+}
+body.role-page .content-col > *,
+body.role-page .rail-col > * { grid-column: 1 / -1; min-width: 0; }
+body.role-page .main--full .content-col { grid-column: 1 / 9; }
+body.role-page .main--full .rail-col { grid-column: 9 / 13; }
+body.role-page .main--full .rail-col { grid-template-columns: subgrid; }
+
+/* ---------- Сетки карточек внутри колонок ---------- */
+body.role-page .service-grid {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: subgrid;
+  column-gap: 20px; row-gap: 24px;
+}
+body.role-page .service-grid > * { grid-column: span 3; }
+body.role-page .main--full .service-grid { grid-template-columns: subgrid; }
+body.role-page .feed-list { display: grid; gap: 16px; }
+
+/* ---------- Вариант 1 ---------- */
+body[data-variant="1"] .content-col { grid-column: 1 / 7; }
+body[data-variant="1"] .rail-col { grid-column: 7 / 10; }
+body[data-variant="1"] .main--full .content-col { grid-column: 1 / 9; }
+body[data-variant="1"] .main--full .rail-col { grid-column: 9 / 13; }
+body[data-variant="1"] .service-grid { grid-template-columns: subgrid; }
+body[data-variant="1"] .kpi-grid { grid-template-columns: 1fr; }
+
+/* ---------- Вариант 2 ---------- */
+body[data-variant="2"] .app-body { grid-template-columns: 1fr; row-gap: 24px; }
+body[data-variant="2"] .sidebar {
+  grid-column: 1 / -1; position: static; border-radius: 16px;
+}
+body[data-variant="2"] .sidebar__profile,
+body[data-variant="2"] .sidebar__footer,
+body[data-variant="2"] .side-note,
+body[data-variant="2"] .verification-strip { display: none; }
+body.role-page[data-variant="2"] .side-nav {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px; row-gap: 0; padding: 0; flex-direction: initial; overflow: visible;
+}
+body.role-page[data-variant="2"] .side-nav a {
+  grid-column: span 4; height: 48px; padding: 0 16px; border-radius: 0;
+  justify-content: flex-start; background: transparent;
+}
+body.role-page[data-role="executor"][data-variant="2"] .side-nav a,
+body.role-page[data-role="admin"][data-variant="2"] .side-nav a { grid-column: span 3; }
+body.role-page[data-role="executor"][data-variant="2"] .balance-card { grid-column: 1 / -1; }
+body[data-variant="2"] .side-nav .fn { display: none; }
+body[data-variant="2"] .main { grid-column: 1 / -1; grid-template-columns: subgrid; }
+body[data-variant="2"] .view.is-active { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+body[data-variant="2"] .content-col,
+body[data-variant="2"] .rail-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 24px; }
+body[data-variant="2"] .content-col > * { grid-column: 1 / -1; }
+body[data-variant="2"] .rail-col > * { grid-column: span 6; }
+body[data-variant="2"] .rail-col > .span-full { grid-column: 1 / -1; }
+body[data-variant="2"] .service-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+body[data-variant="2"] .service-grid > * { grid-column: span 3; }
+body[data-variant="2"] .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+body[data-variant="2"] .view-head > div:first-child { grid-column: 1 / 9; }
+body[data-variant="2"] .view-head__actions { grid-column: 9 / 13; }
+body[data-variant="2"] .top-nav { display: none; }
+
+/* ---------- Вариант 3 ---------- */
+body[data-variant="3"] .sidebar { display: none; }
+body[data-variant="3"] .main { grid-column: 1 / -1; }
+body[data-variant="3"] .view.is-active { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+body[data-variant="3"] .content-col,
+body[data-variant="3"] .rail-col { display: contents; }
+body[data-variant="3"] .service-grid,
+body[data-variant="3"] .feed-list { display: contents; }
+body[data-variant="3"] .view-head { grid-column: 1 / -1; }
+body[data-variant="3"] .toolbar,
+body[data-variant="3"] .filter-row { grid-column: 1 / -1; }
+body[data-variant="3"] .catalog-meta,
+body[data-variant="3"] .refs-toolbar { grid-column: 1 / -1; }
+body[data-variant="3"] .kpi-grid { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; row-gap: 24px; }
+
+body[data-role="owner"][data-variant="3"] .sc1 { grid-column: span 6; }
+body[data-role="owner"][data-variant="3"] .sc2,
+body[data-role="owner"][data-variant="3"] .sc3 { grid-column: span 3; }
+body[data-role="owner"][data-variant="3"] .sc4 { grid-column: span 4; }
+body[data-role="owner"][data-variant="3"] .next-order { grid-column: span 8; }
+body[data-role="owner"][data-variant="3"] .catalog-meta { order: 9; }
+
+body[data-role="executor"][data-variant="3"] .active-order { grid-column: span 7; order: 2; }
+body[data-role="executor"][data-variant="3"] .balance-card { grid-column: span 5; order: 3; }
+body[data-role="executor"][data-variant="3"] .feed-card { grid-column: span 6; order: 4; }
+body[data-role="executor"][data-variant="3"] .info-card { grid-column: span 6; order: 5; }
+body[data-role="executor"][data-variant="3"] .catalog-meta { grid-column: span 6; order: 6; }
+body[data-role="executor"][data-variant="3"] .toolbar { order: 1; }
+
+body[data-role="support"][data-variant="3"] .queue-panel { grid-column: span 7; grid-row: span 2; }
+body[data-role="support"][data-variant="3"] .case-panel { grid-column: span 5; }
+body[data-role="support"][data-variant="3"] .decision-panel { grid-column: span 5; }
+
+body[data-role="admin"][data-variant="3"] .refs-panel { grid-column: span 8; }
+body[data-role="admin"][data-variant="3"] .rights-panel { grid-column: span 4; }
+body[data-role="admin"][data-variant="3"] .verify-panel { grid-column: span 4; }
+body[data-role="admin"][data-variant="3"] .log-panel { grid-column: span 8; }
+
+/* ---------- Сайдбар: блоки во всю ширину панели ---------- */
+body.role-page .sidebar__profile { padding: 20px; gap: 12px; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line); }
+body.role-page .sidebar__name { font-size: 13px; line-height: 24px; }
+body.role-page .sidebar__role { font-size: 11px; line-height: 16px; margin-top: 0; }
+body.role-page .side-nav { display: flex; flex-direction: column; gap: 0; padding: 8px 0; }
+body.role-page .side-nav a {
+  height: 40px; padding: 0 20px; border-radius: 0; gap: 12px;
+  font-size: 12px; line-height: 24px;
+}
+body.role-page .side-nav a.is-active { background: var(--accent-soft); }
+body.role-page .side-nav .fn { margin-left: auto; }
+body.role-page .side-note { margin: 0; padding: 16px 20px; border-radius: 0; font-size: 11px; line-height: 16px; }
+body.role-page .side-note strong { margin-bottom: 0; font-size: 12px; line-height: 24px; }
+body.role-page .verification-strip {
+  margin: 0; padding: 12px 20px; border-radius: 0; border: 0;
+  box-shadow: inset 0 -1px 0 var(--amber-line), inset 0 1px 0 var(--amber-line);
+  text-align: left; width: 100%; font-size: 10px; line-height: 16px;
+}
+body.role-page .sidebar__footer { padding: 8px 0; border-top: 0; box-shadow: inset 0 1px 0 var(--line); gap: 0; }
+body.role-page .sidebar__footer a { padding: 8px 20px; border-radius: 0; height: 40px; font-size: 12px; line-height: 24px; }
+
+/* ---------- Компоненты: карточки, панели, кнопки ---------- */
+body.role-page .panel {
+  border: 0; border-radius: 16px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+}
+body.role-page .panel__head {
+  padding: 16px 24px; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line);
+}
+body.role-page .panel__head h2, body.role-page .panel__title { font-size: 14px; line-height: 24px; }
+body.role-page .panel__head p { font-size: 11px; line-height: 16px; margin-top: 0; }
+body.role-page .panel__body { padding: 24px; }
+body.role-page .panel__body--flush { padding: 0; }
+body.role-page .panel__body--stack { display: flex; flex-direction: column; gap: 16px; }
+body.role-page .rights-panel .small.muted { margin-top: 8px !important; line-height: 16px; }
+body.role-page .panel__foot {
+  padding: 16px 24px; border-top: 0; box-shadow: inset 0 1px 0 var(--line);
+  font-size: 11px; line-height: 16px; border-radius: 0;
+}
+body.role-page .btn { min-height: 40px; padding: 8px 16px; font-size: 12px; line-height: 24px; border: 0; }
+body.role-page .btn--sm { min-height: 32px; padding: 4px 12px; font-size: 11px; line-height: 24px; }
+body.role-page .btn--secondary { box-shadow: inset 0 0 0 1px var(--line-strong); }
+body.role-page .btn--primary { box-shadow: none; }
+body.role-page .chip { height: 24px; padding: 0 10px; border: 0; font-size: 10px; line-height: 16px; }
+body.role-page .badge { height: 24px; padding: 0 8px; font-size: 9.5px; line-height: 16px; }
+body.role-page .input, body.role-page .select, body.role-page .textarea {
+  min-height: 40px; padding: 8px 12px; font-size: 12px; line-height: 24px;
+  border: 0; box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+body.role-page .select { padding-right: 32px; }
+body.role-page .search .input { padding-left: 36px; }
+body.role-page .search .icon { left: 12px; width: 16px; height: 16px; }
+body.role-page .avatar { width: 40px; height: 40px; font-size: 12px; line-height: 16px; }
+body.role-page .avatar--sm { width: 32px; height: 32px; font-size: 10px; }
+body.role-page .avatar--lg { width: 48px; height: 48px; font-size: 14px; }
+
+/* ---------- Панель фильтров ---------- */
+body.role-page .toolbar { padding: 8px; gap: 8px; border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+body.role-page .toolbar .select { min-width: 136px; }
+body.role-page .toolbar__meta { font-size: 10px; line-height: 16px; }
+body.role-page .filter-row { grid-column: 1 / -1; gap: 8px; }
+
+/* ---------- Таблицы ---------- */
+body.role-page .table-wrap { max-width: 100%; overflow-x: auto; }
+body.role-page .table { font-size: 12px; line-height: 24px; border-collapse: collapse; }
+body.role-page .table th {
+  padding: 8px 12px; font-size: 9px; line-height: 16px;
+  border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line);
+}
+body.role-page .table td {
+  padding: 12px; border-bottom: 0; box-shadow: inset 0 -1px 0 #f0ece3;
+}
+body.role-page .table .cell-sub { font-size: 10px; line-height: 16px; margin-top: 0; }
+body.role-page .table .cell-main { line-height: 24px; }
+body.role-page .table .cell-actions { white-space: nowrap; }
+
+/* ---------- Карточки услуг ---------- */
+body.role-page .service-card {
+  border: 0; border-radius: 16px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+}
+body.role-page .service-card__art { height: 96px; }
+body.role-page .service-card__tag { top: 8px; left: 8px; }
+body.role-page .service-card__icon { width: 56px; height: 56px; }
+body.role-page .service-card__body { padding: 16px 20px; gap: 8px; }
+body.role-page .service-card h3 { font-size: 14px; line-height: 24px; }
+body.role-page .service-card__provider { min-height: 24px; font-size: 10px; line-height: 16px; gap: 8px; }
+body.role-page .service-card__provider .avatar { width: 24px; height: 24px; font-size: 8px; }
+body.role-page .service-card__foot {
+  padding-top: 8px; border-top: 0; box-shadow: inset 0 1px 0 #f1ede4; min-height: 40px;
+}
+body.role-page .price { font-size: 13px; line-height: 24px; }
+body.role-page .catalog-meta { padding: 0; font-size: 10px; line-height: 16px; }
+
+/* ---------- Ближайший заказ ---------- */
+body.role-page .next-order {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  margin: 0; padding: 24px; border: 0; border-radius: 16px;
+  background: linear-gradient(100deg, #f4f9fd 0%, #fff 60%);
+  box-shadow: inset 0 0 0 1px var(--blue-line), var(--shadow-sm);
+}
+body.role-page .next-order__icon { width: 48px; height: 48px; }
+body.role-page .next-order__kicker { font-size: 10px; line-height: 16px; }
+body.role-page .next-order h2 { margin-top: 0; font-size: 15px; line-height: 24px; }
+body.role-page .next-order__meta { margin-top: 8px; gap: 8px 12px; font-size: 10px; line-height: 16px; }
+body.role-page .next-order__eta { display: none; }
+body.role-page .next-order__actions { width: 100%; gap: 8px; flex-wrap: wrap; }
+body.role-page .next-order__actions .btn { flex: 1; }
+
+/* ---------- Показатели ---------- */
+body.role-page .kpi-grid { display: grid; column-gap: 20px; row-gap: 24px; }
+body.role-page .kpi {
+  padding: 16px; border: 0; border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+body.role-page .kpi--blue { box-shadow: inset 0 0 0 1px var(--blue-line); }
+body.role-page .kpi--green { box-shadow: inset 0 0 0 1px var(--green-line); }
+body.role-page .kpi--amber { box-shadow: inset 0 0 0 1px var(--amber-line); }
+body.role-page .kpi--violet { box-shadow: inset 0 0 0 1px var(--violet-line); }
+body.role-page .kpi__value { font-size: 24px; line-height: 32px; }
+body.role-page .kpi__label { margin-top: 0; font-size: 10px; line-height: 16px; }
+
+/* ---------- Лента исполнителя ---------- */
+body.role-page .active-order { padding: 24px; border: 0; border-radius: 16px; background: var(--green); box-shadow: inset 0 0 0 1px var(--green-line); }
+body.role-page .active-order h3 { font-size: 14px; line-height: 24px; }
+body.role-page .active-order p { margin-top: 0; font-size: 11px; line-height: 16px; }
+body.role-page .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+body.role-page .step { padding-top: 8px; border-top: 0; box-shadow: inset 0 3px 0 #e7e1d5; font-size: 10px; line-height: 16px; }
+body.role-page .active-order .step { box-shadow: inset 0 3px 0 rgba(47, 107, 66, 0.2); }
+body.role-page .active-order .step.is-done { box-shadow: inset 0 3px 0 var(--green-ink); }
+body.role-page .active-order .step.is-current { box-shadow: inset 0 3px 0 #22577f; }
+body.role-page .active-order__foot { margin-top: 16px; }
+body.role-page .feed-card {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto;
+  padding: 16px 20px; border: 0; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+  gap: 0 16px;
+}
+body.role-page .feed-card__avatar { width: 40px; height: 40px; }
+body.role-page .feed-card__title { font-size: 13px; line-height: 24px; }
+body.role-page .feed-card__meta { margin-top: 8px; font-size: 10px; line-height: 16px; row-gap: 8px; }
+body.role-page .feed-card__side { gap: 8px; }
+body.role-page .feed-card__price { font-size: 13px; line-height: 24px; }
+body.role-page .feed-card__actions { gap: 8px; }
+body.role-page .balance-card {
+  padding: 24px; gap: 16px; border: 0; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--green-line);
+}
+body.role-page .balance-card__label { font-size: 10px; line-height: 16px; }
+body.role-page .balance-card__sum { margin-top: 0; font-size: 40px; line-height: 48px; }
+body.role-page .balance-card__hint { margin-top: 0; font-size: 11px; line-height: 16px; }
+body.role-page .balance-actions { gap: 8px; }
+body.role-page .info-card {
+  padding: 24px; gap: 8px; border: 0; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+body.role-page .info-card h3 { font-size: 13px; line-height: 24px; }
+body.role-page .info-card p { font-size: 11px; line-height: 16px; }
+
+/* ---------- Поддержка ---------- */
+body.role-page .queue-card .table { min-width: 0; }
+body.role-page .case-head { gap: 12px; }
+body.role-page .case-head h2 { font-size: 14px; line-height: 24px; }
+body.role-page .case-head p { margin-top: 0; font-size: 10px; line-height: 16px; }
+body.role-page .case-parties {
+  min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line); gap: 8px;
+}
+body.role-page .thread { gap: 8px; max-height: 240px; padding: 0; }
+body.role-page .msg { padding: 8px 12px; font-size: 11px; line-height: 16px; border: 0; box-shadow: inset 0 0 0 1px #ebe5d9; }
+body.role-page .msg--staff { box-shadow: inset 0 0 0 1px var(--blue-line); }
+body.role-page .msg__meta { margin-top: 0; font-size: 9px; line-height: 16px; }
+body.role-page .reply-box { gap: 8px; align-items: stretch; }
+body.role-page .reply-box .textarea { min-height: 40px; height: auto; padding: 8px 12px; font-size: 11px; line-height: 24px; }
+body.role-page .decision-options { gap: 8px; }
+body.role-page .decision-option {
+  padding: 8px 12px; border: 0; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #e8d9b7; font-size: 11px; line-height: 16px;
+}
+body.role-page .decision-option strong { font-size: 11px; line-height: 16px; }
+body.role-page .decision-option small { margin-top: 0; font-size: 9px; line-height: 16px; }
+body.role-page .decision-option.is-checked { box-shadow: inset 0 0 0 1px #b99953; }
+
+/* ---------- Администратор ---------- */
+body.role-page .refs-toolbar { column-gap: 12px; row-gap: 8px; }
+body.role-page .refs-summary { gap: 8px; }
+body.role-page .verification-item {
+  min-height: 64px; padding: 12px 16px; border: 0; border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line); gap: 12px;
+}
+body.role-page .verification-item__name { font-size: 12px; line-height: 16px; }
+body.role-page .verification-item__docs { margin-top: 0; font-size: 10px; line-height: 16px; }
+body.role-page .rights-panel strong.small { display: block; font-size: 12px; line-height: 16px; }
+body.role-page .rights-panel .grow { padding-top: 0; }
+body.role-page .log-item { padding: 12px 24px; gap: 12px; font-size: 11px; line-height: 16px; border-bottom: 0; box-shadow: inset 0 -1px 0 #f0ece3; }
+body.role-page .log-item__time { width: 120px; font-size: 10px; line-height: 16px; }
+body.role-page .log-item__meta { margin-top: 0; font-size: 9px; line-height: 16px; }
+
+/* ---------- Слой направляющих (виден по умолчанию) ---------- */
+body.hide-grid .grid-overlay { display: none; }
+.grid-overlay {
+  position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 1560px; padding: 0 24px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px;
+  pointer-events: none; z-index: 900;
+}
+.grid-overlay .col {
+  position: relative;
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0, transparent 23px,
+      rgba(52, 152, 219, 0.10) 23px, rgba(52, 152, 219, 0.10) 24px),
+    repeating-linear-gradient(to bottom,
+      transparent 0, transparent 7px,
+      rgba(52, 152, 219, 0.04) 7px, rgba(52, 152, 219, 0.04) 8px),
+    rgba(231, 76, 60, 0.03);
+  border-left: 1px dashed rgba(231, 76, 60, 0.38);
+  border-right: 1px dashed rgba(231, 76, 60, 0.38);
+}
+@media (max-width: 680px) {
+  .grid-overlay .col {
+    background: rgba(231, 76, 60, 0.035);
+    border-left-color: rgba(231, 76, 60, 0.24);
+    border-right-color: rgba(231, 76, 60, 0.24);
+  }
+}
+@media print {
+  .grid-overlay { display: none !important; }
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 1120px) {
+  body.role-page .app-body { grid-template-columns: 1fr; }
+  body.role-page .sidebar {
+    grid-column: 1 / -1; position: static; display: block;
+  }
+  body.role-page .sidebar__profile,
+  body.role-page .sidebar__footer,
+  body.role-page .side-note,
+  body.role-page .verification-strip { display: none; }
+  body.role-page .side-nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 16px; padding: 0; }
+  body.role-page .side-nav a { grid-column: span 3; height: 48px; padding: 0 16px; justify-content: flex-start; }
+  body.role-page .side-nav .fn { display: none; }
+  body.role-page .main { grid-column: 1 / -1; }
+  body.role-page .main,
+  body.role-page .view.is-active,
+  body.role-page .view-head,
+  body.role-page .content-col,
+  body.role-page .rail-col { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  body.role-page .view-head > div:first-child,
+  body.role-page .main--full .view-head > div:first-child { grid-column: 1 / 11; }
+  body.role-page .view-head__actions,
+  body.role-page .main--full .view-head__actions { grid-column: 11 / 13; }
+  body.role-page .content-col,
+  body.role-page .rail-col,
+  body.role-page .main--full .content-col,
+  body.role-page .main--full .rail-col { grid-column: 1 / -1; }
+  body.role-page .service-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  body.role-page .service-grid > *,
+  body.role-page .service-grid .sc1,
+  body.role-page .service-grid .sc2,
+  body.role-page .service-grid .sc3,
+  body.role-page .service-grid .sc4 { grid-column: span 3; }
+  body.role-page .top-nav { display: none; }
+  body[data-role="support"] .header-actions { grid-column: 10 / 13; }
+  body.role-page .view-head__actions { flex-wrap: wrap; }
+  body[data-variant="3"] .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-role="owner"][data-variant="3"] .sc1 { grid-column: span 6; }
+  body[data-role="owner"][data-variant="3"] .sc2,
+  body[data-role="owner"][data-variant="3"] .sc3 { grid-column: span 3; }
+  body[data-role="owner"][data-variant="3"] .sc4 { grid-column: span 4; }
+  body[data-role="owner"][data-variant="3"] .next-order { grid-column: span 8; }
+}
+@media (max-width: 900px) {
+  body.role-page .side-nav a { grid-column: span 4; }
+  body.role-page[data-role="executor"][data-variant="2"] .side-nav a,
+  body.role-page[data-role="admin"][data-variant="2"] .side-nav a { grid-column: span 6; }
+  body.role-page .view-head > div:first-child,
+  body.role-page .main--full .view-head > div:first-child,
+  body.role-page .view-head__actions,
+  body.role-page .main--full .view-head__actions { grid-column: 1 / -1; }
+  body.role-page .view-head__actions { padding: 0 0 24px; justify-content: flex-start; }
+  body.role-page .service-grid > *,
+  body.role-page .service-grid .sc1,
+  body.role-page .service-grid .sc2,
+  body.role-page .service-grid .sc3,
+  body.role-page .service-grid .sc4 { grid-column: span 6; }
+  body.role-page .rail-col > * { grid-column: 1 / -1; }
+  body.role-page .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.role-page[data-variant="3"] .service-card,
+  body.role-page[data-variant="3"] .next-order,
+  body.role-page[data-variant="3"] .balance-card,
+  body.role-page[data-variant="3"] .feed-card,
+  body.role-page[data-variant="3"] .info-card,
+  body.role-page[data-variant="3"] .queue-panel,
+  body.role-page[data-variant="3"] .case-panel,
+  body.role-page[data-variant="3"] .decision-panel,
+  body.role-page[data-variant="3"] .refs-panel,
+  body.role-page[data-variant="3"] .rights-panel,
+  body.role-page[data-variant="3"] .verify-panel,
+  body.role-page[data-variant="3"] .log-panel { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 680px) {
+  body.role-page .app-body { padding: 16px; }
+  .grid-overlay { padding: 0 16px; }
+  body.role-page .site-header__inner { padding: 0 16px; height: 64px; }
+  body.role-page .brand { grid-column: 1 / 7; }
+  body.role-page .header-actions { grid-column: 7 / 13; }
+  body.role-page[data-variant="2"] .side-nav a { grid-column: span 6; }
+  body.role-page .view-head > div:first-child { padding: 16px; }
+  body.role-page .view-head__actions { padding: 0 0 16px; }
+  body.role-page .panel__head,
+  body.role-page .panel__body,
+  body.role-page .panel__foot { padding-inline: 16px; }
+  body.role-page .service-grid > *,
+  body.role-page .service-grid .sc1,
+  body.role-page .service-grid .sc2,
+  body.role-page .service-grid .sc3,
+  body.role-page .service-grid .sc4,
+  body[data-variant="3"] .feed-card { grid-column: 1 / -1; }
+  body.role-page .side-nav a { grid-column: span 6; }
+  body.role-page .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.role-page .view-head h1 { font-size: 24px; line-height: 32px; }
+  body.role-page .refs-toolbar { align-items: flex-start; }
+  body.role-page .log-item { padding-inline: 16px; }
+  body.role-page .log-item__time { width: 96px; }
+}
+@media (max-width: 760px) {
+  body.role-page .feed-card { grid-template-columns: 40px minmax(0, 1fr); row-gap: 8px; }
+  body.role-page .feed-card__avatar { width: 40px; height: 40px; grid-row: span 2; }
+  body.role-page .feed-card__side {
+    grid-column: 2; flex-direction: row; align-items: center;
+    justify-content: space-between; margin-top: 0; gap: 8px;
+  }
+  body.role-page .feed-card__actions { flex-wrap: wrap; }
+}
+@media (max-width: 520px) {
+  body.role-page[data-role="admin"] .refs-panel .table th:nth-child(1),
+  body.role-page[data-role="admin"] .refs-panel .table td:nth-child(1),
+  body.role-page[data-role="admin"] .refs-panel .table th:nth-child(3),
+  body.role-page[data-role="admin"] .refs-panel .table td:nth-child(3) { display: none; }
+  body.role-page[data-role="support"] .queue-panel .table th:nth-child(2),
+  body.role-page[data-role="support"] .queue-panel .table td:nth-child(2),
+  body.role-page[data-role="support"] .queue-panel .table th:nth-child(4),
+  body.role-page[data-role="support"] .queue-panel .table td:nth-child(4) { display: none; }
+  body.role-page .table .cell-actions { white-space: normal; }
+  body.role-page .table .cell-actions .btn { padding: 4px 8px; }
+}
+@media (max-width: 480px) {
+  body.role-page .app-body { padding: 16px; }
+  .grid-overlay { padding: 0 16px; }
+  body.role-page .kpi-grid { grid-template-columns: 1fr; }
+  body.role-page .side-nav a { grid-column: 1 / -1; }
+  body.role-page[data-role="executor"][data-variant="2"] .side-nav a,
+  body.role-page[data-role="admin"][data-variant="2"] .side-nav a { grid-column: 1 / -1; }
+  body.role-page .next-order__actions { flex-direction: column; }
+}

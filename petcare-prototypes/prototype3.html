@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetCare — прототип 3: мозаичная компоновка</title>
+<meta name="description" content="Третий вариант компоновки главной страницы PetCare: мозаичная сетка карточек разной ширины.">
+<link rel="stylesheet" href="css/prototypes.css">
+</head>
+<body data-proto="3">
+
+<div class="grid-overlay" id="gridOverlay" aria-hidden="true">
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+  <div class="col"></div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="prototype3.html">
+      <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+      <span class="brand__text">
+        <span class="brand__name">PetCare</span>
+        <span class="brand__sub">уход за питомцами</span>
+      </span>
+    </a>
+    <div class="header-meta">
+      <span>Уфа · ежедневно 08:00–22:00</span>
+      <span>Ответ поддержки — до 1 часа</span>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="#login">Войти</a>
+      <a class="btn btn--primary" href="#login">Стать исполнителем</a>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" aria-label="Основная навигация">
+  <div class="container nav-grid">
+    <ul>
+      <li><a class="is-active" href="#top">Главная</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#how">Как это работает</a></li>
+      <li><a href="#trust">Исполнителям</a></li>
+      <li><a href="#trust">Отзывы</a></li>
+      <li><a href="#footer">Поддержка</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container layout p3-layout" id="top">
+
+  <!-- Верхний ряд: hero 7 колонок + форма входа 5 колонок -->
+  <section class="hero card p3-hero" aria-labelledby="hero-title">
+    <div class="hero__body">
+      <div class="hero__copy">
+        <div class="eyebrow">Сервис онлайн-заказа услуг · Уфа</div>
+        <h1 id="hero-title">Забота о питомце — без лишних хлопот</h1>
+        <p class="lead">
+          Выгул, груминг, дрессировка и ветеринарная помощь от проверенных исполнителей.
+          Выберите услугу, оплатите онлайн и следите за заказом в одном месте.
+        </p>
+      </div>
+      <ul class="check-list">
+        <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> <span class="check-text">Проверенные исполнители с документами</span></li>
+        <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> <span class="check-text">Онлайн-оплата и гарантия возврата</span></li>
+        <li><span class="tick"><i class="icon i-check" aria-hidden="true"></i></span> <span class="check-text">Поддержка и споры 24/7</span></li>
+      </ul>
+      <div class="hero-meta">
+        <span><i class="icon i-shield" aria-hidden="true"></i> Безопасная оплата</span>
+        <span><i class="icon i-clock" aria-hidden="true"></i> Ответ до 1 часа</span>
+      </div>
+      <div class="owner-card">
+        <span class="avatar">АФ</span>
+        <span>
+          <strong>Анна и Чипси</strong>
+          <small>владелец питомца · хаски, 4 года</small>
+        </span>
+        <span class="chip chip--green" style="width:clamp(48px, calc((100vw - 312px) / 12), 74px); min-width:max-content; padding:0; justify-content:center">2 заказа</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="p3-auth" aria-label="Вход">
+    <section class="auth-card card" id="login" data-cols="5" aria-labelledby="auth-title">
+      <div class="auth-tabs" role="tablist" aria-label="Вход и регистрация">
+        <button type="button" class="is-active" data-tab="login" role="tab" aria-selected="true">Вход</button>
+        <button type="button" data-tab="register" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+
+      <div data-panel="login">
+        <h2 id="auth-title">Вход по коду</h2>
+        <p class="auth-lead">Введите код доступа — откроется экран соответствующей роли.</p>
+        <form class="auth-form" data-login-form novalidate>
+          <div class="field">
+            <label for="access-code">Код доступа</label>
+            <div class="code-row">
+              <input class="code-input" id="access-code" name="code" type="text"
+                     inputmode="numeric" maxlength="1" value="1" aria-describedby="code-hint">
+              <button class="btn btn--primary" type="submit">Войти <i class="icon i-arrow" aria-hidden="true"></i></button>
+            </div>
+            <p class="hint" id="code-hint">1 — владелец · 2 — исполнитель · 3 — поддержка · 4 — администратор</p>
+          </div>
+          <p class="form-note">Демо-режим: данные не отправляются на сервер.</p>
+        </form>
+
+        <div class="auth-divider">или выберите демо-аккаунт</div>
+        <div class="demo-list">
+          <button type="button" class="demo-card" data-code="1" data-role="владелец питомца">
+            <span class="demo-card__num">1</span>
+            <span class="demo-card__text"><strong>Владелец питомца</strong><small>Анна Ф. · Чипси</small></span>
+            <i class="icon i-arrow" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="demo-card" data-code="2" data-role="исполнитель">
+            <span class="demo-card__num">2</span>
+            <span class="demo-card__text"><strong>Исполнитель</strong><small>Марат С. · выгул</small></span>
+            <i class="icon i-arrow" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="demo-card" data-code="3" data-role="техподдержка">
+            <span class="demo-card__num">3</span>
+            <span class="demo-card__text"><strong>Техподдержка</strong><small>очередь обращений</small></span>
+            <i class="icon i-arrow" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="demo-card" data-code="4" data-role="администратор">
+            <span class="demo-card__num">4</span>
+            <span class="demo-card__text"><strong>Администратор</strong><small>Дина А. · справочники</small></span>
+            <i class="icon i-arrow" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="auth-note">Демо-версия сервиса PetCare: роль определяется кодом, пароль не запрашивается.</p>
+      </div>
+
+      <div data-panel="register" hidden>
+        <h2>Создать аккаунт</h2>
+        <p class="auth-lead">Выберите роль и заполните данные. Пароль — не короче 8 символов.</p>
+        <form class="auth-form" data-register-form>
+          <div class="reg-grid">
+            <div class="field">
+              <label for="reg-role">Роль</label>
+              <select class="select" id="reg-role">
+                <option>Владелец питомца</option>
+                <option>Исполнитель</option>
+                <option>Техподдержка</option>
+                <option>Администратор</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-name">Имя и фамилия</label>
+              <input class="input" id="reg-name" type="text" placeholder="Анна Фатихова" required>
+            </div>
+            <div class="field full">
+              <label for="reg-email">Email</label>
+              <input class="input" id="reg-email" type="email" placeholder="user@mail.ru" required>
+            </div>
+            <div class="field full">
+              <label for="reg-password">Пароль</label>
+              <input class="input" id="reg-password" type="password" minlength="8" placeholder="Минимум 8 символов" required>
+            </div>
+            <div class="field">
+              <label for="reg-city">Город</label>
+              <input class="input" id="reg-city" type="text" placeholder="Уфа">
+            </div>
+            <label class="check full">
+              <input type="checkbox" required>
+              <span>Согласен с условиями сервиса и обработкой персональных данных</span>
+            </label>
+            <div class="full">
+              <button class="btn btn--primary btn--block" type="submit">Создать аккаунт <i class="icon i-arrow" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Ряд услуг: крупная карточка 6 колонок + две по 3 колонки -->
+  <article class="service service--wide card p3-feature" id="services">
+    <div class="service__body">
+      <div class="service__top">
+        <span class="service__icon"><i class="icon i-paw" aria-hidden="true"></i></span>
+        <div>
+          <div class="eyebrow">Каталог · главное предложение</div>
+          <h3>Выгул</h3>
+          <span class="service__provider">Марат С. · 4,9 <i class="icon i-star icon--sm" aria-hidden="true"></i> · 312 заказов</span>
+        </div>
+      </div>
+      <p class="service__desc">Прогулка 60 минут по вашему маршруту, фотоотчёт и карта в приложении. Исполнитель приезжает в удобное время и остаётся на связи.</p>
+      <div class="service__bottom">
+        <span class="price">500 ₽ <small>/ час</small></span>
+        <span class="chip chip--green" style="width:clamp(100px, calc((100vw - 312px) / 6 + 24px), 172px); min-width:max-content; padding:0; justify-content:center">Свободен сегодня</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="service card p3-small">
+    <div class="service__body">
+      <div class="service__top">
+        <span class="service__icon service__icon--amber"><i class="icon i-scissors" aria-hidden="true"></i></span>
+        <div>
+          <h3>Груминг</h3>
+          <span class="service__provider">Дина А. · 4,8</span>
+        </div>
+      </div>
+      <p class="service__desc">Стрижка и уход за шерстью.</p>
+      <div class="service__bottom"><span class="price">от 800 ₽</span><span class="chip chip--amber" style="width:clamp(48px, calc((100vw - 312px) / 12), 74px); min-width:max-content; padding:0; justify-content:center">Записаться</span></div>
+    </div>
+  </article>
+
+  <article class="service card p3-small">
+    <div class="service__body">
+      <div class="service__top">
+        <span class="service__icon service__icon--violet"><i class="icon i-graduation" aria-hidden="true"></i></span>
+        <div>
+          <h3>Дрессировка</h3>
+          <span class="service__provider">Ильдар Г. · 5,0</span>
+        </div>
+      </div>
+      <p class="service__desc">Базовые команды и коррекция.</p>
+      <div class="service__bottom"><span class="price">от 700 ₽</span><span class="chip chip--violet" style="width:clamp(48px, calc((100vw - 312px) / 12), 74px); min-width:max-content; padding:0; justify-content:center">Записаться</span></div>
+    </div>
+  </article>
+
+  <!-- Ряд 3 + 3 + 3 + 3: четвёртая услуга и три преимущества -->
+  <article class="service card p3-quarter">
+    <div class="service__body">
+      <div class="service__top">
+        <span class="service__icon service__icon--green"><i class="icon i-medical" aria-hidden="true"></i></span>
+        <div>
+          <h3>Ветпомощь</h3>
+          <span class="service__provider">Алина К. · 4,9 <i class="icon i-star icon--sm" aria-hidden="true"></i></span>
+        </div>
+      </div>
+      <p class="service__desc">Осмотр, вакцинация и сопровождение к ветеринару.</p>
+      <div class="service__bottom"><span class="price">от 1 200 ₽</span><span class="chip chip--blue" style="width:clamp(48px, calc((100vw - 312px) / 12), 74px); min-width:max-content; padding:0; justify-content:center">Вызов</span></div>
+    </div>
+  </article>
+
+  <article class="trust trust--green p3-quarter" id="trust">
+    <i class="icon i-shield icon--lg" aria-hidden="true"></i>
+    <h3>Проверенные исполнители</h3>
+    <p>Паспорт, сертификаты и рейтинг после каждого заказа.</p>
+  </article>
+
+  <article class="trust trust--amber p3-quarter">
+    <i class="icon i-card icon--lg" aria-hidden="true"></i>
+    <h3>Прозрачная оплата</h3>
+    <p>Оплата картой и возврат средств в течение 1–3 дней.</p>
+  </article>
+
+  <article class="trust trust--violet p3-quarter">
+    <i class="icon i-chat icon--lg" aria-hidden="true"></i>
+    <h3>Поддержка 24/7</h3>
+    <p>Помогаем с отменой, переносом и спором по заказу.</p>
+  </article>
+
+  <!-- Ряд 8 + 4: шаги сервиса и показатели -->
+  <section class="steps card p3-steps" id="how" aria-labelledby="steps-title">
+    <div class="p3-block-head">
+      <div class="eyebrow">Как это работает</div>
+      <h2 id="steps-title">Три шага до прогулки</h2>
+    </div>
+    <ol class="p3-steps-list">
+      <li><span class="step-num">1</span><h3>Выберите услугу</h3><p>Каталог, фильтры и свободное время исполнителя.</p></li>
+      <li><span class="step-num">2</span><h3>Оплатите онлайн</h3><p>Карта, чек и гарантия возврата средств.</p></li>
+      <li><span class="step-num">3</span><h3>Следите за заказом</h3><p>Статус, фотоотчёт и отзыв после прогулки.</p></li>
+    </ol>
+  </section>
+
+  <section class="p3-stats card" aria-label="Показатели сервиса">
+    <div class="p3-block-head">
+      <h2>PetCare в цифрах</h2>
+    </div>
+    <ul class="stats">
+      <li class="stats__item"><span class="stats__num">2 400</span><span class="stats__label">исполнителей</span></li>
+      <li class="stats__item"><span class="stats__num">18 000</span><span class="stats__label">заказов</span></li>
+      <li class="stats__item"><span class="stats__num">4,9</span><span class="stats__label">рейтинг услуг</span></li>
+      <li class="stats__item"><span class="stats__num">24/7</span><span class="stats__label">поддержка</span></li>
+    </ul>
+  </section>
+
+  <section class="cta p3-cta" aria-labelledby="cta-title">
+    <div class="cta__text">
+      <h2 id="cta-title">Первый заказ — со скидкой 20%</h2>
+      <p>Скидка действует на выгул, груминг и дрессировку при оплате онлайн.</p>
+    </div>
+    <div class="cta__action">
+      <a class="btn btn--outline btn--lg" href="#services">Выбрать услугу <i class="icon i-arrow" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand__name">PetCare</span>
+      <span class="brand__sub">уход за питомцами</span>
+      <p>Сервис онлайн-заказа услуг по уходу за домашними животными. Учебный прототип по дисциплине ПЧМИ.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Услуги</h4>
+      <ul>
+        <li><a href="#services">Выгул</a></li>
+        <li><a href="#services">Груминг</a></li>
+        <li><a href="#services">Дрессировка</a></li>
+        <li><a href="#services">Ветпомощь</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Сервис</h4>
+      <ul>
+        <li><a href="#how">Как это работает</a></li>
+        <li><a href="#trust">Исполнителям</a></li>
+        <li><a href="#login">Вход</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Помощь</h4>
+      <ul>
+        <li><a href="#footer">support@petcare.ru</a></li>
+        <li>08:00–22:00, ежедневно</li>
+        <li><a href="#footer">Правила возврата</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 PetCare · учебный проект, ИВТ-ПО-401Б</span>
+    <span>Прототип 3 · мозаика 7 + 5 и 6 + 3 + 3 · сетка: клавиша G</span>
+  </div>
+</footer>
+
+<script src="js/prototypes.js"></script>
+</body>
+</html>
