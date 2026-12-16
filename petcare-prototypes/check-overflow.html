@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Проверка переполнения</title>
+<style>
+  body { font-family: Consolas, monospace; background: #fff; color: #111; margin: 20px; font-size: 14px; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #999; padding: 4px 10px; text-align: left; }
+  .ok { color: #1a7f37; font-weight: 700; }
+  .bad { color: #b42318; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Проверка горизонтального переполнения</h1>
+<table id="result"><thead><tr><th>Страница</th><th>Ширина</th><th>scrollWidth</th><th>clientWidth</th><th>Переполнение</th></tr></thead><tbody></tbody></table>
+
+<script>
+const pages = ["prototype1.html", "prototype2.html", "prototype3.html"];
+const widths = [360, 390, 768, 1024, 1440];
+const tbody = document.querySelector("#result tbody");
+
+async function measure(page, width) {
+  return new Promise((resolve) => {
+    const frame = document.createElement("iframe");
+    frame.style.cssText = `width:${width}px;height:700px;border:0;position:absolute;left:-9999px;top:0`;
+    frame.src = page + "?shot=1&grid=0";
+    frame.onload = () => {
+      const doc = frame.contentDocument.documentElement;
+      const scrollWidth = doc.scrollWidth;
+      const clientWidth = doc.clientWidth;
+      frame.remove();
+      resolve({ page, width, scrollWidth, clientWidth, overflow: scrollWidth - clientWidth });
+    };
+    document.body.appendChild(frame);
+  });
+}
+
+(async () => {
+  for (const page of pages) {
+    for (const width of widths) {
+      const r = await measure(page, width);
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${r.page}</td><td>${r.width}</td><td>${r.scrollWidth}</td><td>${r.clientWidth}</td>` +
+        `<td class="${r.overflow > 0 ? "bad" : "ok"}">${r.overflow > 0 ? "+" + r.overflow : "нет"}</td>`;
+      tbody.appendChild(row);
+    }
+  }
+  document.title = "Готово";
+})();
+</script>
+</body>
+</html>
