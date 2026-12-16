@@ -1,0 +1,215 @@
+/* PetCare — лабораторная работа №2. Главное меню: панель разделов и состояний */
+.mainmenu {
+  position: relative;
+  z-index: 45;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font);
+}
+
+.mainmenu__inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(1240px, 100%);
+  min-height: 44px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mainmenu__caption {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.mainmenu__sections {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 2px;
+}
+
+.mainmenu__section {
+  position: relative;
+  display: flex;
+}
+
+.mainmenu__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mainmenu__top:hover,
+.mainmenu__top[aria-expanded="true"] {
+  background: var(--surface-2);
+  color: var(--accent-deep);
+}
+
+.mainmenu__top::first-letter {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mainmenu__top.is-dim {
+  color: #a6a29a;
+}
+
+.mainmenu__top .icon {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s ease;
+}
+
+.mainmenu__top[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.mainmenu__hot {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mainmenu__panel {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  z-index: 55;
+  min-width: 286px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 0 0 11px 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.mainmenu__item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mainmenu__item:hover:not(.is-disabled),
+.mainmenu__item:focus-visible:not(.is-disabled) {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.mainmenu__item.is-disabled {
+  color: #aaa69d;
+  cursor: default;
+}
+
+.mainmenu__label {
+  flex: 1 1 auto;
+}
+
+.mainmenu__cmd {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mainmenu__item.is-disabled .mainmenu__cmd {
+  color: #c8c3b9;
+}
+
+.mainmenu__state {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.mainmenu__state[data-enabled="0"] {
+  border-color: var(--rose-line);
+  background: var(--rose);
+  color: var(--rose-ink);
+}
+
+.hotkey-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 22px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.hotkey-grid kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-family: var(--font);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .mainmenu__inner {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 8px 16px;
+  }
+
+  .mainmenu__caption {
+    display: none;
+  }
+
+  .mainmenu__sections {
+    flex-wrap: wrap;
+  }
+
+  .mainmenu__top {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .mainmenu__panel {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: auto;
+    min-width: 0;
+  }
+
+  .mainmenu__state {
+    width: 100%;
+    margin-left: 0;
+    white-space: normal;
+  }
+}
