@@ -1,0 +1,41 @@
+{
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-07",
+    "days": 7
+  },
+  "visits": 1666,
+  "unique_users": 1253,
+  "new_users": 452,
+  "bounces": 591,
+  "paid_orders": 221,
+  "searches": 348,
+  "search_success": 300,
+  "zero_results": 24,
+  "repeat_orders": 106,
+  "conversion_rate": 13.27,
+  "bounce_rate": 35.47,
+  "retention_d1": 27.59,
+  "retention_d7": 13.79,
+  "feature_adoption": 17.64,
+  "search_success_rate": 86.21,
+  "zero_results_rate": 6.9,
+  "retention_cohort": {
+    "date": "2026-12-01",
+    "new_users": 58,
+    "returned_d1": 16,
+    "returned_d7": 8
+  },
+  "targets": {
+    "conversion": [
+      10.0,
+      15.0
+    ],
+    "bounce": 40.0,
+    "retention_d1": 25.0,
+    "retention_d7": 12.0,
+    "feature_adoption": 20.0,
+    "search_success": 80.0,
+    "zero_results": 10.0
+  }
+}

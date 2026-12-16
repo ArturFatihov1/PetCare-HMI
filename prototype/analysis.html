@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare — модуль анализа лог-файла</title>
+  <meta name="description" content="ЛР2: разбор лог-файла, времени выполнения шагов сценариев и сравнение с оценками GOMS.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/analysis.css">
+</head>
+<body data-page="analysis">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="PetCare — на главную">
+        <span class="brand__mark"><i class="icon i-paw" aria-hidden="true"></i></span>
+        <span class="brand__text">
+          <span class="brand__name">PetCare</span>
+          <span class="brand__sub">анализ лог-файла · ЛР2</span>
+        </span>
+      </a>
+      <nav class="topbar__nav" aria-label="Разделы">
+        <a href="index.html">Вход</a>
+        <a href="owner.html">Владелец</a>
+        <a href="executor.html">Исполнитель</a>
+        <a href="support.html">Поддержка</a>
+        <a href="admin.html">Администратор</a>
+        <a href="analysis.html" class="is-active" aria-current="page">Анализ логов</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page__head">
+      <div>
+        <h1 id="analysis-title">Модуль анализа лог-файла</h1>
+        <p class="page__lead">Разбор событий, поэтапное время выполнения сценариев и сравнение с теоретическими оценками GOMS.</p>
+      </div>
+      <div class="row">
+        <label class="btn btn--secondary btn--sm" for="log-file">Загрузить лог (.jsonl / .csv)<input type="file" id="log-file" accept=".jsonl,.csv,.txt" multiple hidden></label>
+        <button class="btn btn--primary btn--sm" type="button" id="reload-btn">Перечитать журнал</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="export-btn">Скачать сводные таблицы (CSV)</button>
+      </div>
+    </div>
+
+    <section class="analysis-grid" aria-label="Показатели журнала">
+      <div class="stat-card"><span class="stat-card__value" id="stat-events">0</span><span class="stat-card__label">событий в журнале</span></div>
+      <div class="stat-card"><span class="stat-card__value" id="stat-sessions">0</span><span class="stat-card__label">сеансов тестирования</span></div>
+      <div class="stat-card"><span class="stat-card__value" id="stat-users">0</span><span class="stat-card__label">испытуемых</span></div>
+      <div class="stat-card"><span class="stat-card__value" id="stat-runs">0</span><span class="stat-card__label">выполненных заданий</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-title">
+      <div class="panel__head"><div><h2 id="summary-title">Сводная таблица наблюдений (Таблица 1)</h2><p>Время выполнения сценариев по испытуемым, с</p></div><span class="chip chip--stone" id="summary-note">нет данных</span></div>
+      <div class="table-wrap" id="summary-table"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="steps-title">
+      <div class="panel__head"><div><h2 id="steps-title">Поэтапное время: факт против GOMS</h2><p>Связь результатов анализа лог-файла с шагами сценариев</p></div><span class="chip chip--stone" id="steps-note">нет данных</span></div>
+      <div class="tabs" id="steps-tabs" role="tablist" aria-label="Сценарии"></div>
+      <div class="table-wrap" id="steps-table"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="raw-title">
+      <div class="panel__head"><div><h2 id="raw-title">Журнал событий</h2><p>Исходные записи лог-файла (последние 200)</p></div><span class="chip chip--stone" id="raw-note">0 записей</span></div>
+      <div class="table-wrap" id="raw-table"></div>
+    </section>
+  </main>
+
+  <script src="js/logger.js" defer></script>
+  <script src="js/analysis.js" defer></script>
+</body>
+</html>

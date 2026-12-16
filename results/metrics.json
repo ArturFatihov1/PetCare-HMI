@@ -1,0 +1,459 @@
+{
+  "scenarios": {
+    "S1": {
+      "attempts": 8,
+      "success": 8,
+      "partial": 0,
+      "abandoned": 0,
+      "tsr": 100.0,
+      "completion": 100.0,
+      "abandonment": 0.0,
+      "time_median": 18.175,
+      "time_mean": 18.892500000000002,
+      "time_min": 14.63,
+      "time_max": 25.28,
+      "goms": 16.2,
+      "dev_pct": 12.2
+    },
+    "S2": {
+      "attempts": 8,
+      "success": 7,
+      "partial": 1,
+      "abandoned": 0,
+      "tsr": 87.5,
+      "completion": 93.75,
+      "abandonment": 0.0,
+      "time_median": 17.29,
+      "time_mean": 17.06714285714286,
+      "time_min": 14.69,
+      "time_max": 21.55,
+      "goms": 15.5,
+      "dev_pct": 11.5
+    },
+    "S3": {
+      "attempts": 8,
+      "success": 8,
+      "partial": 0,
+      "abandoned": 0,
+      "tsr": 100.0,
+      "completion": 100.0,
+      "abandonment": 0.0,
+      "time_median": 28.48,
+      "time_mean": 29.12625,
+      "time_min": 24.11,
+      "time_max": 37.92,
+      "goms": 27.86,
+      "dev_pct": 2.2
+    },
+    "S4": {
+      "attempts": 8,
+      "success": 6,
+      "partial": 1,
+      "abandoned": 1,
+      "tsr": 75.0,
+      "completion": 81.25,
+      "abandonment": 12.5,
+      "time_median": 26.15,
+      "time_mean": 25.688333333333333,
+      "time_min": 21.83,
+      "time_max": 29.62,
+      "goms": 24.38,
+      "dev_pct": 7.3
+    }
+  },
+  "overall": {
+    "attempts": 32,
+    "tsr": 90.62,
+    "completion": 93.75,
+    "abandonment": 3.12,
+    "time_median": 22.45,
+    "time_mean": 22.68103448275862
+  },
+  "errors": {
+    "errors_total": 11,
+    "attempts_with_error": 11,
+    "error_rate": 34.38,
+    "error_free_rate": 65.62,
+    "errors_per_task": 0.34,
+    "clicks_total": 169,
+    "misclicks_total": 10,
+    "misclick_rate": 5.92,
+    "backtracks_total": 19,
+    "backtracking_rate": 59.38,
+    "help_total": 3,
+    "assistance_rate": 9.38
+  },
+  "subjective": {
+    "seq": 5.5,
+    "seq_by_scen": {
+      "S1": {
+        "n": 8,
+        "mean": 6.12
+      },
+      "S2": {
+        "n": 8,
+        "mean": 5.88
+      },
+      "S3": {
+        "n": 8,
+        "mean": 5.0
+      },
+      "S4": {
+        "n": 8,
+        "mean": 5.0
+      }
+    },
+    "sus_values": [
+      85.0,
+      80.0,
+      75.0,
+      70.0,
+      72.5,
+      60.0,
+      65.0,
+      55.0
+    ],
+    "sus_mean": 70.31,
+    "sus_min": 55.0,
+    "sus_max": 85.0,
+    "umux_values": [
+      83.33333333333333,
+      83.33333333333333,
+      75.0,
+      75.0,
+      75.0,
+      58.333333333333336,
+      66.66666666666667,
+      58.333333333333336
+    ],
+    "umux_mean": 71.88,
+    "nps_values": [
+      10,
+      9,
+      9,
+      8,
+      7,
+      7,
+      6,
+      4
+    ],
+    "promoters": 3,
+    "detractors": 2,
+    "passives": 3,
+    "nps": 12.5,
+    "csat_mean_raw": 4.0,
+    "csat": 80.0,
+    "ces": 3.0
+  },
+  "learnability": {
+    "1": {
+      "n": 8,
+      "median": 18.175
+    },
+    "2": {
+      "n": 8,
+      "median": 10.170000000000002
+    },
+    "3": {
+      "n": 8,
+      "median": 8.145
+    },
+    "reduction_pct": 55.2,
+    "per_user_reduction_median": 56.0,
+    "per_user_reduction_min": 51.8,
+    "per_user_reduction_max": 63.6
+  },
+  "analytics": {
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "days": 7
+    },
+    "visits": 1666,
+    "unique_users": 1253,
+    "new_users": 452,
+    "bounces": 591,
+    "paid_orders": 221,
+    "searches": 348,
+    "search_success": 300,
+    "zero_results": 24,
+    "repeat_orders": 106,
+    "conversion_rate": 13.27,
+    "bounce_rate": 35.47,
+    "retention_d1": 27.59,
+    "retention_d7": 13.79,
+    "feature_adoption": 17.64,
+    "search_success_rate": 86.21,
+    "zero_results_rate": 6.9,
+    "retention_cohort": {
+      "date": "2026-12-01",
+      "new_users": 58,
+      "returned_d1": 16,
+      "returned_d7": 8
+    },
+    "targets": {
+      "conversion": [
+        10.0,
+        15.0
+      ],
+      "bounce": 40.0,
+      "retention_d1": 25.0,
+      "retention_d7": 12.0,
+      "feature_adoption": 20.0,
+      "search_success": 80.0,
+      "zero_results": 10.0
+    }
+  },
+  "summary_rows": [
+    {
+      "group": "Эффективность",
+      "metric": "TSR, всего",
+      "formula": "успешные / все попытки × 100 %",
+      "data": "29 из 32",
+      "value": "90,62 %",
+      "benchmark": "≥ 78 %",
+      "status": "соответствует",
+      "conclusion": "Порог пройден, но сценарий S4 ниже нормы"
+    },
+    {
+      "group": "Эффективность",
+      "metric": "TSR, S4",
+      "formula": "успешные / все попытки × 100 %",
+      "data": "6 из 8",
+      "value": "75,00 %",
+      "benchmark": "≥ 78 %",
+      "status": "не соответствует",
+      "conclusion": "Верификация и справочник требуют доработки"
+    },
+    {
+      "group": "Эффективность",
+      "metric": "Completion rate",
+      "formula": "(успешные + 0,5 × частичные) / все × 100 %",
+      "data": "29 успешных, 2 частичных",
+      "value": "93,75 %",
+      "benchmark": "≥ 78 %",
+      "status": "соответствует",
+      "conclusion": "С учётом частичного успеха норма выполнена"
+    },
+    {
+      "group": "Эффективность",
+      "metric": "Time on Task, медиана",
+      "formula": "медиана времени успешных прохождений",
+      "data": "29 успешных прохождений",
+      "value": "18,18-28,48 с",
+      "benchmark": "базовый сценарий GOMS",
+      "status": "соответствует",
+      "conclusion": "Медианы выше GOMS на 2,2-12,2 %"
+    },
+    {
+      "group": "Эффективность",
+      "metric": "Abandonment rate",
+      "formula": "брошенные / начатые × 100 %",
+      "data": "1 из 32",
+      "value": "3,12 %",
+      "benchmark": "≤ 20 %",
+      "status": "соответствует",
+      "conclusion": "Брошенных сценариев мало"
+    },
+    {
+      "group": "Эффективность",
+      "metric": "Error-free rate",
+      "formula": "прохождения без ошибок / все × 100 %",
+      "data": "21 из 32",
+      "value": "65,62 %",
+      "benchmark": "≥ 80 %",
+      "status": "не соответствует",
+      "conclusion": "Ошибки встречаются чаще нормы"
+    },
+    {
+      "group": "Эффективность",
+      "metric": "Learnability",
+      "formula": "(T1 − T3) / T1 × 100 %",
+      "data": "18,18 с → 8,14 с",
+      "value": "55,20 %",
+      "benchmark": "снижение ≥ 30 %",
+      "status": "соответствует",
+      "conclusion": "Повторное выполнение ускоряется существенно"
+    },
+    {
+      "group": "Ошибки",
+      "metric": "Error rate",
+      "formula": "попытки с ошибкой / все попытки × 100 %",
+      "data": "11 из 32",
+      "value": "34,38 %",
+      "benchmark": "≤ 10–15 %",
+      "status": "не соответствует",
+      "conclusion": "Доля ошибочных прохождений выше нормы"
+    },
+    {
+      "group": "Ошибки",
+      "metric": "Errors per task",
+      "formula": "все ошибки / все попытки",
+      "data": "11 ошибок",
+      "value": "0,34",
+      "benchmark": "≤ 0,5–1",
+      "status": "соответствует",
+      "conclusion": "На одну задачу приходится менее одной ошибки"
+    },
+    {
+      "group": "Ошибки",
+      "metric": "Misclick rate",
+      "formula": "ложные клики / все клики × 100 %",
+      "data": "10 из 169",
+      "value": "5,92 %",
+      "benchmark": "≤ 5 %",
+      "status": "не соответствует",
+      "conclusion": "Доля ложных кликов превышает норму"
+    },
+    {
+      "group": "Ошибки",
+      "metric": "Backtracking rate",
+      "formula": "возвраты / все попытки × 100 %",
+      "data": "19 из 32",
+      "value": "59,38 %",
+      "benchmark": "минимум",
+      "status": "не соответствует",
+      "conclusion": "Возвраты связаны с исправлением выбора"
+    },
+    {
+      "group": "Ошибки",
+      "metric": "Assistance rate",
+      "formula": "сценарии с помощью / все × 100 %",
+      "data": "3 из 32",
+      "value": "9,38 %",
+      "benchmark": "0 % в формальном тесте",
+      "status": "не соответствует",
+      "conclusion": "Три обращения за помощью недопустимы в формальном тесте"
+    },
+    {
+      "group": "Субъективные шкалы",
+      "metric": "SEQ",
+      "formula": "средняя оценка 1–7 после сценария",
+      "data": "32 оценок",
+      "value": "5,50",
+      "benchmark": "≥ 5,5",
+      "status": "соответствует",
+      "conclusion": "Средняя оценка на нижней границе нормы"
+    },
+    {
+      "group": "Субъективные шкалы",
+      "metric": "SUS",
+      "formula": "(Σ нечётных (x−1) + Σ чётных (5−x)) × 2,5",
+      "data": "10 пунктов, 8 респондентов",
+      "value": "70,31",
+      "benchmark": "≥ 68",
+      "status": "соответствует",
+      "conclusion": "Оценка выше нормы, но ниже уровня «отлично»"
+    },
+    {
+      "group": "Субъективные шкалы",
+      "metric": "UMUX-LITE",
+      "formula": "(Σ − 2) × 100 / 12",
+      "data": "2 пункта, шкала 1–7",
+      "value": "71,88",
+      "benchmark": "≥ 68",
+      "status": "соответствует",
+      "conclusion": "Согласуется с SUS"
+    },
+    {
+      "group": "Субъективные шкалы",
+      "metric": "NPS",
+      "formula": "% промоутеров − % критиков",
+      "data": "3 промоутера, 2 критика",
+      "value": "+12,5",
+      "benchmark": "> 0 хорошо, > 30 отлично",
+      "status": "соответствует",
+      "conclusion": "Положительный, но далёк от отличного"
+    },
+    {
+      "group": "Субъективные шкалы",
+      "metric": "CSAT",
+      "formula": "средняя оценка / 5 × 100 %",
+      "data": "средняя 4,00 из 5",
+      "value": "80,00 %",
+      "benchmark": "≥ 80 %",
+      "status": "соответствует",
+      "conclusion": "Удовлетворённость на нижней границе нормы"
+    },
+    {
+      "group": "Субъективные шкалы",
+      "metric": "CES",
+      "formula": "средняя оценка усилий 1–7",
+      "data": "8 респондентов",
+      "value": "3,00",
+      "benchmark": "≤ 2",
+      "status": "не соответствует",
+      "conclusion": "Усилия выше нормы"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Conversion rate",
+      "formula": "целевые действия / визиты × 100 %",
+      "data": "221 / 1666",
+      "value": "13,27 %",
+      "benchmark": "10–15 % для ниши",
+      "status": "соответствует",
+      "conclusion": "В пределах нишевого ориентира"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Bounce rate",
+      "formula": "одностраничные визиты / все визиты × 100 %",
+      "data": "591 / 1666",
+      "value": "35,47 %",
+      "benchmark": "≤ 40–60 %",
+      "status": "соответствует",
+      "conclusion": "Отказы ниже верхней границы"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Retention D1",
+      "formula": "вернувшиеся на 1-й день / новые × 100 %",
+      "data": "16 / 58",
+      "value": "27,59 %",
+      "benchmark": "≥ 25 %",
+      "status": "соответствует",
+      "conclusion": "Возврат на следующий день выше ориентира"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Retention D7",
+      "formula": "вернувшиеся на 7-й день / новые × 100 %",
+      "data": "8 / 58",
+      "value": "13,79 %",
+      "benchmark": "≥ 12 %",
+      "status": "соответствует",
+      "conclusion": "Недельный возврат выше ориентира"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Feature adoption",
+      "formula": "использовавшие функцию / все пользователи × 100 %",
+      "data": "221 / 1253",
+      "value": "17,64 %",
+      "benchmark": "≥ 20 %",
+      "status": "не соответствует",
+      "conclusion": "Онлайн-оплатой пользуются реже целевого уровня"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Search success rate",
+      "formula": "успешные поиски / все поиски × 100 %",
+      "data": "300 / 348",
+      "value": "86,21 %",
+      "benchmark": "≥ 80 %",
+      "status": "соответствует",
+      "conclusion": "Поиск находит результаты в большинстве сессий"
+    },
+    {
+      "group": "Поведенческие",
+      "metric": "Zero results rate",
+      "formula": "поиски без результатов / все поиски × 100 %",
+      "data": "24 / 348",
+      "value": "6,90 %",
+      "benchmark": "≤ 5–10 %",
+      "status": "соответствует",
+      "conclusion": "Пустые результаты редки"
+    }
+  ]
+}

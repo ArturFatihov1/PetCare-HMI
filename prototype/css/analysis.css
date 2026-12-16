@@ -1,0 +1,32 @@
+/* PetCare · ЛР2 · стили страницы анализа лог-файла */
+.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 50; }
+.topbar__inner { max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.topbar__nav { display: flex; gap: 14px; flex-wrap: wrap; }
+.topbar__nav a { color: var(--muted); font-size: 13px; text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+.topbar__nav a:hover { color: var(--ink); background: var(--surface-2); }
+.topbar__nav a.is-active { color: var(--accent); background: var(--surface-2); font-weight: 600; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 22px 24px 60px; display: grid; gap: 18px; }
+.page__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.page__head h1 { font-size: 20px; line-height: 1.25; }
+.page__lead { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+.analysis-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 14px 16px; display: grid; gap: 2px; }
+.stat-card__value { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-card__label { font-size: 12px; color: var(--muted); }
+
+.panel .table-wrap { max-height: 460px; overflow: auto; }
+.panel .table th { position: sticky; top: 0; background: var(--surface-3); z-index: 2; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table .dev-up { color: var(--danger); font-weight: 600; }
+.table .dev-down { color: var(--green-ink, #2f6f30); font-weight: 600; }
+.table .muted-cell { color: var(--muted); }
+.table tfoot td { font-weight: 700; background: var(--surface-3); }
+
+@media (max-width: 900px) {
+  .analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .analysis-grid { grid-template-columns: 1fr; }
+}
