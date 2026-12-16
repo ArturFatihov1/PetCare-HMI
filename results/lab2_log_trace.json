@@ -1,0 +1,58 @@
+{
+  "user": "u_103",
+  "task": "S1",
+  "rows": [
+    {
+      "action": "task_start",
+      "label": "Начало задания",
+      "timestamp": "2026-11-15T11:22:40.067Z",
+      "dt": null,
+      "goms": null
+    },
+    {
+      "action": "login_select_account",
+      "label": "Вход владельцем",
+      "timestamp": "2026-11-15T11:22:42.948Z",
+      "dt": 2.881,
+      "goms": 3.1
+    },
+    {
+      "action": "order_service_click",
+      "label": "Выбор услуги «Выгул собаки»",
+      "timestamp": "2026-11-15T11:22:45.812Z",
+      "dt": 2.864,
+      "goms": 3.1
+    },
+    {
+      "action": "set_field",
+      "label": "Указание даты выгула",
+      "timestamp": "2026-11-15T11:22:47.994Z",
+      "dt": 2.182,
+      "goms": 1.9
+    },
+    {
+      "action": "go_to_payment",
+      "label": "Переход к оплате",
+      "timestamp": "2026-11-15T11:22:49.940Z",
+      "dt": 1.946,
+      "goms": 1.9
+    },
+    {
+      "action": "payment_click",
+      "label": "Оплата заказа",
+      "timestamp": "2026-11-15T11:22:53.354Z",
+      "dt": 3.414,
+      "goms": 3.1
+    },
+    {
+      "action": "task_end",
+      "label": "Завершение задания",
+      "timestamp": "2026-11-15T11:22:56.569Z",
+      "dt": 3.215,
+      "goms": 3.1
+    }
+  ],
+  "total_log": 16.502,
+  "total_goms": 16.2,
+  "deviation": 0.302
+}

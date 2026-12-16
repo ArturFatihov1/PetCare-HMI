@@ -1,0 +1,1434 @@
+{
+  "human": [
+    {
+      "code": "C1a",
+      "title": "Вход по коду, рука на клавиатуре",
+      "chain": "M H K K",
+      "goms": 2.16,
+      "fixed_chain": "M K K",
+      "fixed": 1.76,
+      "note": "В цепочке лишний H: поле в автофокусе, рука уже на клавиатуре.",
+      "actual": 2.54,
+      "mode": "human",
+      "log_first": 0.104,
+      "log_total": 2.539,
+      "log_vs_timer": 0.004,
+      "ops_total": 1.76,
+      "ops": [
+        {
+          "op": "M:вход по коду",
+          "s": 1.2
+        },
+        {
+          "op": "K",
+          "s": 0.28
+        },
+        {
+          "op": "K",
+          "s": 0.28
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка index.html",
+          "message": "Загружена страница index.html (раздел: auth).",
+          "level": "debug",
+          "t": 0.104,
+          "dt": 0.104,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "M K K — ввод кода «1» и Enter",
+          "message": "Вход по коду: 1 — Владелец питомца.",
+          "level": "info",
+          "t": 2.346,
+          "dt": 2.242,
+          "ops": 1.76,
+          "kind": "action",
+          "overhead": 0.482
+        },
+        {
+          "action": "Загрузка owner.html",
+          "message": "Загружена страница owner.html (раздел: owner).",
+          "level": "debug",
+          "t": 2.414,
+          "dt": 0.068,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие каталога",
+          "message": "Открыт раздел: catalog.",
+          "level": "debug",
+          "t": 2.539,
+          "dt": 0.125,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.104,
+          "level": "debug",
+          "message": "Загружена страница index.html (раздел: auth)."
+        },
+        {
+          "t": 2.346,
+          "level": "info",
+          "message": "Вход по коду: 1 — Владелец питомца."
+        },
+        {
+          "t": 2.414,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 2.539,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:10:43 DEBUG - Загружена страница index.html (раздел: auth).\r\n\n19:10:45 INFO  - Вход по коду: 1 — Владелец питомца.\r\n\n "
+    },
+    {
+      "code": "C1b",
+      "title": "Вход по демо-карточке",
+      "chain": "M P B",
+      "goms": 2.4,
+      "fixed_chain": "M P B",
+      "fixed": 2.4,
+      "note": "",
+      "actual": 3.04,
+      "mode": "human",
+      "log_first": 0.049,
+      "log_total": 3.03,
+      "log_vs_timer": 0.011,
+      "ops_total": 2.4,
+      "ops": [
+        {
+          "op": "M:вход по демо-карточке",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка index.html",
+          "message": "Загружена страница index.html (раздел: auth).",
+          "level": "debug",
+          "t": 0.049,
+          "dt": 0.049,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "M P B — клик по демо-карточке",
+          "message": "Быстрый вход по коду: 1 — Владелец питомца.",
+          "level": "info",
+          "t": 2.898,
+          "dt": 2.849,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.449
+        },
+        {
+          "action": "Загрузка owner.html",
+          "message": "Загружена страница owner.html (раздел: owner).",
+          "level": "debug",
+          "t": 2.951,
+          "dt": 0.053,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие каталога",
+          "message": "Открыт раздел: catalog.",
+          "level": "debug",
+          "t": 3.03,
+          "dt": 0.079,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.049,
+          "level": "debug",
+          "message": "Загружена страница index.html (раздел: auth)."
+        },
+        {
+          "t": 2.898,
+          "level": "info",
+          "message": "Быстрый вход по коду: 1 — Владелец питомца."
+        },
+        {
+          "t": 2.951,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 3.03,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:10:46 DEBUG - Загружена страница index.html (раздел: auth).\r\n\n19:10:49 INFO  - Быстрый вход по коду: 1 — Владелец питомца.\r\n\n "
+    },
+    {
+      "code": "C3a",
+      "title": "Выбор услуги глазами",
+      "chain": "M P B",
+      "goms": 2.4,
+      "fixed_chain": "M P B",
+      "fixed": 2.4,
+      "note": "",
+      "actual": 2.98,
+      "mode": "human",
+      "log_first": 0.056,
+      "log_total": 2.948,
+      "log_vs_timer": 0.035,
+      "ops_total": 2.4,
+      "ops": [
+        {
+          "op": "M:выбор услуги",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка owner.html",
+          "message": "Загружена страница owner.html (раздел: owner).",
+          "level": "debug",
+          "t": 0.056,
+          "dt": 0.056,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие каталога",
+          "message": "Открыт раздел: catalog.",
+          "level": "debug",
+          "t": 0.272,
+          "dt": 0.216,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B — выбор услуги и открытие окна заказа",
+          "message": "Выбрана услуга: «Выгул собаки», 1 000 ₽.",
+          "level": "debug",
+          "t": 2.948,
+          "dt": 2.676,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.276
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.056,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 0.272,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        },
+        {
+          "t": 2.948,
+          "level": "debug",
+          "message": "Выбрана услуга: «Выгул собаки», 1 000 ₽."
+        },
+        {
+          "t": 2.948,
+          "level": "debug",
+          "message": "Открыто модальное окно: order-modal."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:10:50 DEBUG - Загружена страница owner.html (раздел: owner).\r\n\n19:10:50 DEBUG - Открыт раздел: catalog.\r\n\n19:10:53 DEBUG - Выбрана услуга: «Выгул собаки», 1 000 ₽.\r\n\n19:10:53 DEBUG - Открыто модальное окно: order-modal.\r\n\n "
+    },
+    {
+      "code": "C4a",
+      "title": "Заказ и оплата на предзаполненных полях",
+      "chain": "M P B M P B M P B",
+      "goms": 7.2,
+      "fixed_chain": "M P B M P B M P B",
+      "fixed": 7.2,
+      "note": "",
+      "actual": 7.97,
+      "mode": "human",
+      "log_first": 0.062,
+      "log_total": 7.956,
+      "log_vs_timer": 0.018,
+      "ops_total": 7.2,
+      "ops": [
+        {
+          "op": "M:выбор услуги",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:осмотр окна заказа",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:осмотр платёжной формы",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка owner.html",
+          "message": "Загружена страница owner.html (раздел: owner).",
+          "level": "debug",
+          "t": 0.062,
+          "dt": 0.062,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие каталога",
+          "message": "Открыт раздел: catalog.",
+          "level": "debug",
+          "t": 0.319,
+          "dt": 0.257,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B — выбор услуги",
+          "message": "Выбрана услуга: «Выгул собаки», 1 000 ₽.",
+          "level": "debug",
+          "t": 2.979,
+          "dt": 2.66,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.26
+        },
+        {
+          "action": "M P B — переход к оплате",
+          "message": "Открыто модальное окно: payment-modal.",
+          "level": "debug",
+          "t": 5.478,
+          "dt": 2.499,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.099
+        },
+        {
+          "action": "M P B — оплата заказа",
+          "message": "Оплата прошла: «Выгул собаки», 1 050 ₽, заказ №132.",
+          "level": "info",
+          "t": 7.941,
+          "dt": 2.463,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.063
+        },
+        {
+          "action": "Открытие раздела orders",
+          "message": "Открыт раздел: orders.",
+          "level": "debug",
+          "t": 7.956,
+          "dt": 0.015,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.062,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 0.319,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        },
+        {
+          "t": 2.979,
+          "level": "debug",
+          "message": "Выбрана услуга: «Выгул собаки», 1 000 ₽."
+        },
+        {
+          "t": 2.98,
+          "level": "debug",
+          "message": "Открыто модальное окно: order-modal."
+        },
+        {
+          "t": 5.478,
+          "level": "debug",
+          "message": "Открыто модальное окно: payment-modal."
+        },
+        {
+          "t": 7.941,
+          "level": "info",
+          "message": "Оплата прошла: «Выгул собаки», 1 050 ₽, заказ №132."
+        },
+        {
+          "t": 7.941,
+          "level": "info",
+          "message": "Создан заказ №132: «Выгул собаки», 1 050 ₽, исполнитель Иван П.."
+        },
+        {
+          "t": 7.956,
+          "level": "debug",
+          "message": "Открыт раздел: orders."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:10:54 DEBUG - Загружена страница owner.html (раздел: owner).\r\n\n19:10:54 DEBUG - Открыт раздел: catalog.\r\n\n19:10:57 DEBUG - Выбрана услуга: «Выгул собаки», 1 000 ₽.\r\n\n19:10:57 DEBUG - Открыто модальное окно: order-modal.\r\n\n19:10:59 DEBUG - Открыто модальное окно: payment-modal.\r\n\n19:11:02 INFO  - Оплата прошла: «Выгул собаки», 1 050 ₽, заказ №132.\r\n\n19:11:02 INFO  - Создан заказ №132: «Выгул собаки», 1 050 ₽, исполнитель Иван П..\r\n\n19:11:02 DEBUG - Открыт раздел: orders.\r\n\n "
+    },
+    {
+      "code": "C6",
+      "title": "Принять заказ в ленте и отметить выполнение",
+      "chain": "M P B M P B",
+      "goms": 4.8,
+      "fixed_chain": "M P B M P B",
+      "fixed": 4.8,
+      "note": "Цепочка верна для прямого пути: «Принять» в карточке → «Отметить выполнение». Путь через «Детали» добавляет третий клик.",
+      "actual": 5.4,
+      "mode": "human",
+      "log_first": 0.055,
+      "log_total": 5.393,
+      "log_vs_timer": 0.007,
+      "ops_total": 4.8,
+      "ops": [
+        {
+          "op": "M:принятие заказа",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:отметка выполнения",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка executor.html",
+          "message": "Загружена страница executor.html (раздел: executor).",
+          "level": "debug",
+          "t": 0.055,
+          "dt": 0.055,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие ленты заказов",
+          "message": "Открыт раздел: feed.",
+          "level": "debug",
+          "t": 0.26,
+          "dt": 0.205,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B — «Принять» в карточке заказа",
+          "message": "Заказ №128 принят исполнителем.",
+          "level": "info",
+          "t": 2.909,
+          "dt": 2.649,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.249
+        },
+        {
+          "action": "M P B — «Отметить выполнение»",
+          "message": "Заказ №128 отмечен исполнителем как выполненный.",
+          "level": "info",
+          "t": 5.393,
+          "dt": 2.484,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.084
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.055,
+          "level": "debug",
+          "message": "Загружена страница executor.html (раздел: executor)."
+        },
+        {
+          "t": 0.26,
+          "level": "debug",
+          "message": "Открыт раздел: feed."
+        },
+        {
+          "t": 2.909,
+          "level": "info",
+          "message": "Заказ №128 принят исполнителем."
+        },
+        {
+          "t": 5.393,
+          "level": "info",
+          "message": "Заказ №128 отмечен исполнителем как выполненный."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:11:03 DEBUG - Загружена страница executor.html (раздел: executor).\r\n\n19:11:03 DEBUG - Открыт раздел: feed.\r\n\n19:11:06 INFO  - Заказ №128 принят исполнителем.\r\n\n19:11:08 INFO  - Заказ №128 отмечен исполнителем как выполненный.\r\n\n "
+    },
+    {
+      "code": "C7",
+      "title": "Вывод средств",
+      "chain": "P B M P B M H M T(4) H P B",
+      "goms": 9.12,
+      "fixed_chain": "P B M P B M H M T(4) H P B",
+      "fixed": 9.12,
+      "note": "",
+      "actual": 9.95,
+      "mode": "human",
+      "log_first": 0.053,
+      "log_total": 9.949,
+      "log_vs_timer": 0.006,
+      "ops_total": 9.12,
+      "ops": [
+        {
+          "op": "M:переход в баланс",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:открытие формы вывода",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:сумма вывода",
+          "s": 1.2
+        },
+        {
+          "op": "H",
+          "s": 0.4
+        },
+        {
+          "op": "T(4)",
+          "s": 1.12
+        },
+        {
+          "op": "H",
+          "s": 0.4
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка executor.html",
+          "message": "Загружена страница executor.html (раздел: executor).",
+          "level": "debug",
+          "t": 0.053,
+          "dt": 0.053,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие раздела balance",
+          "message": "Открыт раздел: balance.",
+          "level": "debug",
+          "t": 0.239,
+          "dt": 0.186,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B (пункт меню) + M P B (форма вывода)",
+          "message": "Открыто модальное окно: payout-modal.",
+          "level": "debug",
+          "t": 5.403,
+          "dt": 5.164,
+          "ops": 4.8,
+          "kind": "action",
+          "overhead": 0.364
+        },
+        {
+          "action": "M H T(4) H + P B — сумма и отправка",
+          "message": "Вывод средств: 2 000 ₽ (баланс после вывода: 10 400 ₽).",
+          "level": "info",
+          "t": 9.949,
+          "dt": 4.546,
+          "ops": 4.32,
+          "kind": "action",
+          "overhead": 0.226
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.053,
+          "level": "debug",
+          "message": "Загружена страница executor.html (раздел: executor)."
+        },
+        {
+          "t": 0.239,
+          "level": "debug",
+          "message": "Открыт раздел: balance."
+        },
+        {
+          "t": 5.403,
+          "level": "debug",
+          "message": "Открыто модальное окно: payout-modal."
+        },
+        {
+          "t": 9.949,
+          "level": "info",
+          "message": "Вывод средств: 2 000 ₽ (баланс после вывода: 10 400 ₽)."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:11:09 DEBUG - Загружена страница executor.html (раздел: executor).\r\n\n19:11:09 DEBUG - Открыт раздел: balance.\r\n\n19:11:14 DEBUG - Открыто модальное окно: payout-modal.\r\n\n19:11:19 INFO  - Вывод средств: 2 000 ₽ (баланс после вывода: 10 400 ₽).\r\n\n "
+    },
+    {
+      "code": "C8a",
+      "title": "Спор: полный возврат",
+      "chain": "P B M P B",
+      "goms": 3.6,
+      "fixed_chain": "P B M P B",
+      "fixed": 3.6,
+      "note": "",
+      "actual": 4.19,
+      "mode": "human",
+      "log_first": 0.055,
+      "log_total": 4.183,
+      "log_vs_timer": 0.008,
+      "ops_total": 3.6,
+      "ops": [
+        {
+          "op": "M:выбор обращения",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка support.html",
+          "message": "Загружена страница support.html (раздел: support).",
+          "level": "debug",
+          "t": 0.055,
+          "dt": 0.055,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Автовыбор обращения при загрузке",
+          "message": "Открыт спор T-339 (заказ №118).",
+          "level": "debug",
+          "t": 0.25,
+          "dt": 0.195,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B — выбор обращения T-339",
+          "message": "Открыт спор T-339 (заказ №118).",
+          "level": "debug",
+          "t": 2.912,
+          "dt": 2.662,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.262
+        },
+        {
+          "action": "P B — применение решения «полный возврат»",
+          "message": "Решение по спору T-339 (заказ №118): полный возврат, сумма 1 050 ₽.",
+          "level": "info",
+          "t": 4.183,
+          "dt": 1.271,
+          "ops": 1.2,
+          "kind": "action",
+          "overhead": 0.071
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.055,
+          "level": "debug",
+          "message": "Загружена страница support.html (раздел: support)."
+        },
+        {
+          "t": 0.25,
+          "level": "debug",
+          "message": "Открыт спор T-339 (заказ №118)."
+        },
+        {
+          "t": 2.912,
+          "level": "debug",
+          "message": "Открыт спор T-339 (заказ №118)."
+        },
+        {
+          "t": 4.183,
+          "level": "info",
+          "message": "Решение по спору T-339 (заказ №118): полный возврат, сумма 1 050 ₽."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:11:20 DEBUG - Загружена страница support.html (раздел: support).\r\n\n19:11:20 DEBUG - Открыт спор T-339 (заказ №118).\r\n\n19:11:22 DEBUG - Открыт спор T-339 (заказ №118).\r\n\n19:11:24 INFO  - Решение по спору T-339 (заказ №118): полный возврат, сумма 1 050 ₽.\r\n\n "
+    },
+    {
+      "code": "C9a",
+      "title": "Верификация: подтвердить заявку",
+      "chain": "M P B",
+      "goms": 2.4,
+      "fixed_chain": "M P B",
+      "fixed": 2.4,
+      "note": "",
+      "actual": 2.92,
+      "mode": "human",
+      "log_first": 0.049,
+      "log_total": 2.921,
+      "log_vs_timer": 0.004,
+      "ops_total": 2.4,
+      "ops": [
+        {
+          "op": "M:проверка документов",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка admin.html",
+          "message": "Загружена страница admin.html (раздел: admin).",
+          "level": "debug",
+          "t": 0.049,
+          "dt": 0.049,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие раздела verification",
+          "message": "Открыт раздел: verification.",
+          "level": "debug",
+          "t": 0.235,
+          "dt": 0.186,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B — подтверждение заявки",
+          "message": "Верификация подтверждена: Петрова Анна.",
+          "level": "info",
+          "t": 2.921,
+          "dt": 2.686,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.286
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.049,
+          "level": "debug",
+          "message": "Загружена страница admin.html (раздел: admin)."
+        },
+        {
+          "t": 0.235,
+          "level": "debug",
+          "message": "Открыт раздел: verification."
+        },
+        {
+          "t": 2.921,
+          "level": "info",
+          "message": "Верификация подтверждена: Петрова Анна."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:11:25 DEBUG - Загружена страница admin.html (раздел: admin).\r\n\n19:11:25 DEBUG - Открыт раздел: verification.\r\n\n19:11:27 INFO  - Верификация подтверждена: Петрова Анна.\r\n\n "
+    },
+    {
+      "code": "C10",
+      "title": "Добавить услугу в справочник",
+      "chain": "M P B M P B P B H M T(7) H P B H M T(3) H P B",
+      "goms": 16.4,
+      "fixed_chain": "M P B M P B P B H M T(7) H P B H M T(3) H P B",
+      "fixed": 16.4,
+      "note": "",
+      "actual": 17.47,
+      "mode": "human",
+      "log_first": 0.167,
+      "log_total": 17.462,
+      "log_vs_timer": 0.006,
+      "ops_total": 16.4,
+      "ops": [
+        {
+          "op": "M:открытие формы",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:выбор категории",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "M:название",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "H",
+          "s": 0.4
+        },
+        {
+          "op": "T(7)",
+          "s": 1.96
+        },
+        {
+          "op": "H",
+          "s": 0.4
+        },
+        {
+          "op": "M:цена",
+          "s": 1.2
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        },
+        {
+          "op": "H",
+          "s": 0.4
+        },
+        {
+          "op": "T(3)",
+          "s": 0.84
+        },
+        {
+          "op": "H",
+          "s": 0.4
+        },
+        {
+          "op": "P",
+          "s": 1.1
+        },
+        {
+          "op": "B",
+          "s": 0.1
+        }
+      ],
+      "steps": [
+        {
+          "action": "Загрузка admin.html",
+          "message": "Загружена страница admin.html (раздел: admin).",
+          "level": "debug",
+          "t": 0.167,
+          "dt": 0.167,
+          "ops": 0.0,
+          "kind": "load",
+          "overhead": null
+        },
+        {
+          "action": "Открытие раздела refs",
+          "message": "Открыт раздел: refs.",
+          "level": "debug",
+          "t": 0.252,
+          "dt": 0.085,
+          "ops": 0.0,
+          "kind": "ui",
+          "overhead": null
+        },
+        {
+          "action": "M P B — открытие формы записи",
+          "message": "Открыто модальное окно: record-modal.",
+          "level": "debug",
+          "t": 2.937,
+          "dt": 2.685,
+          "ops": 2.4,
+          "kind": "action",
+          "overhead": 0.285
+        },
+        {
+          "action": "Категория, название, цена и сохранение",
+          "message": "Справочник услуг: добавлена запись «Шампунь» (Груминг), 700 ₽.",
+          "level": "info",
+          "t": 17.462,
+          "dt": 14.525,
+          "ops": 14.0,
+          "kind": "action",
+          "overhead": 0.525
+        }
+      ],
+      "logs": [
+        {
+          "t": 0.167,
+          "level": "debug",
+          "message": "Загружена страница admin.html (раздел: admin)."
+        },
+        {
+          "t": 0.252,
+          "level": "debug",
+          "message": "Открыт раздел: refs."
+        },
+        {
+          "t": 2.937,
+          "level": "debug",
+          "message": "Открыто модальное окно: record-modal."
+        },
+        {
+          "t": 17.462,
+          "level": "info",
+          "message": "Справочник услуг: добавлена запись «Шампунь» (Груминг), 700 ₽."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": "Filters: trace debug info warn error fatal all\nSearch:   Regex Match case Disable\nOptions: Log Wrap Newest at the top Scroll to latest  \n19:11:28 DEBUG - Загружена страница admin.html (раздел: admin).\r\n\n19:11:28 DEBUG - Открыт раздел: refs.\r\n\n19:11:31 DEBUG - Открыто модальное окно: record-modal.\r\n\n19:11:46 INFO  - Справочник услуг: добавлена запись «Шампунь» (Груминг), 700 ₽.\r\n\n "
+    }
+  ],
+  "machine": [
+    {
+      "code": "C1a",
+      "title": "Вход по коду, рука на клавиатуре",
+      "chain": "M H K K",
+      "goms": 2.16,
+      "fixed_chain": "M K K",
+      "fixed": 1.76,
+      "note": "В цепочке лишний H: поле в автофокусе, рука уже на клавиатуре.",
+      "actual": 0.6,
+      "mode": "machine",
+      "log_first": 0.054,
+      "log_total": 0.588,
+      "log_vs_timer": 0.009,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.054,
+          "level": "debug",
+          "message": "Загружена страница index.html (раздел: auth)."
+        },
+        {
+          "t": 0.457,
+          "level": "info",
+          "message": "Вход по коду: 1 — Владелец питомца."
+        },
+        {
+          "t": 0.513,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 0.588,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C1b",
+      "title": "Вход по демо-карточке",
+      "chain": "M P B",
+      "goms": 2.4,
+      "fixed_chain": "M P B",
+      "fixed": 2.4,
+      "note": "",
+      "actual": 0.61,
+      "mode": "machine",
+      "log_first": 0.049,
+      "log_total": 0.593,
+      "log_vs_timer": 0.013,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.049,
+          "level": "debug",
+          "message": "Загружена страница index.html (раздел: auth)."
+        },
+        {
+          "t": 0.463,
+          "level": "info",
+          "message": "Быстрый вход по коду: 1 — Владелец питомца."
+        },
+        {
+          "t": 0.514,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 0.593,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C3a",
+      "title": "Выбор услуги глазами",
+      "chain": "M P B",
+      "goms": 2.4,
+      "fixed_chain": "M P B",
+      "fixed": 2.4,
+      "note": "",
+      "actual": 0.53,
+      "mode": "machine",
+      "log_first": 0.051,
+      "log_total": 0.493,
+      "log_vs_timer": 0.039,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.051,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 0.262,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        },
+        {
+          "t": 0.493,
+          "level": "debug",
+          "message": "Выбрана услуга: «Выгул собаки», 1 000 ₽."
+        },
+        {
+          "t": 0.493,
+          "level": "debug",
+          "message": "Открыто модальное окно: order-modal."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C4a",
+      "title": "Заказ и оплата на предзаполненных полях",
+      "chain": "M P B M P B M P B",
+      "goms": 7.2,
+      "fixed_chain": "M P B M P B M P B",
+      "fixed": 7.2,
+      "note": "",
+      "actual": 0.68,
+      "mode": "machine",
+      "log_first": 0.051,
+      "log_total": 0.659,
+      "log_vs_timer": 0.017,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.051,
+          "level": "debug",
+          "message": "Загружена страница owner.html (раздел: owner)."
+        },
+        {
+          "t": 0.258,
+          "level": "debug",
+          "message": "Открыт раздел: catalog."
+        },
+        {
+          "t": 0.503,
+          "level": "debug",
+          "message": "Выбрана услуга: «Выгул собаки», 1 000 ₽."
+        },
+        {
+          "t": 0.503,
+          "level": "debug",
+          "message": "Открыто модальное окно: order-modal."
+        },
+        {
+          "t": 0.595,
+          "level": "debug",
+          "message": "Открыто модальное окно: payment-modal."
+        },
+        {
+          "t": 0.646,
+          "level": "info",
+          "message": "Оплата прошла: «Выгул собаки», 1 050 ₽, заказ №132."
+        },
+        {
+          "t": 0.646,
+          "level": "info",
+          "message": "Создан заказ №132: «Выгул собаки», 1 050 ₽, исполнитель Иван П.."
+        },
+        {
+          "t": 0.659,
+          "level": "debug",
+          "message": "Открыт раздел: orders."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C6",
+      "title": "Принять заказ в ленте и отметить выполнение",
+      "chain": "M P B M P B",
+      "goms": 4.8,
+      "fixed_chain": "M P B M P B",
+      "fixed": 4.8,
+      "note": "Цепочка верна для прямого пути: «Принять» в карточке → «Отметить выполнение». Путь через «Детали» добавляет третий клик.",
+      "actual": 0.54,
+      "mode": "machine",
+      "log_first": 0.054,
+      "log_total": 0.538,
+      "log_vs_timer": 0.003,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.054,
+          "level": "debug",
+          "message": "Загружена страница executor.html (раздел: executor)."
+        },
+        {
+          "t": 0.252,
+          "level": "debug",
+          "message": "Открыт раздел: feed."
+        },
+        {
+          "t": 0.49,
+          "level": "info",
+          "message": "Заказ №128 принят исполнителем."
+        },
+        {
+          "t": 0.538,
+          "level": "info",
+          "message": "Заказ №128 отмечен исполнителем как выполненный."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C7",
+      "title": "Вывод средств",
+      "chain": "P B M P B M H M T(4) H P B",
+      "goms": 9.12,
+      "fixed_chain": "P B M P B M H M T(4) H P B",
+      "fixed": 9.12,
+      "note": "",
+      "actual": 0.69,
+      "mode": "machine",
+      "log_first": 0.049,
+      "log_total": 0.683,
+      "log_vs_timer": 0.005,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.049,
+          "level": "debug",
+          "message": "Загружена страница executor.html (раздел: executor)."
+        },
+        {
+          "t": 0.239,
+          "level": "debug",
+          "message": "Открыт раздел: balance."
+        },
+        {
+          "t": 0.567,
+          "level": "debug",
+          "message": "Открыто модальное окно: payout-modal."
+        },
+        {
+          "t": 0.683,
+          "level": "info",
+          "message": "Вывод средств: 2 000 ₽ (баланс после вывода: 10 400 ₽)."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C8a",
+      "title": "Спор: полный возврат",
+      "chain": "P B M P B",
+      "goms": 3.6,
+      "fixed_chain": "P B M P B",
+      "fixed": 3.6,
+      "note": "",
+      "actual": 0.55,
+      "mode": "machine",
+      "log_first": 0.054,
+      "log_total": 0.542,
+      "log_vs_timer": 0.006,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.054,
+          "level": "debug",
+          "message": "Загружена страница support.html (раздел: support)."
+        },
+        {
+          "t": 0.254,
+          "level": "debug",
+          "message": "Открыт спор T-339 (заказ №118)."
+        },
+        {
+          "t": 0.478,
+          "level": "debug",
+          "message": "Открыт спор T-339 (заказ №118)."
+        },
+        {
+          "t": 0.542,
+          "level": "info",
+          "message": "Решение по спору T-339 (заказ №118): полный возврат, сумма 1 050 ₽."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C9a",
+      "title": "Верификация: подтвердить заявку",
+      "chain": "M P B",
+      "goms": 2.4,
+      "fixed_chain": "M P B",
+      "fixed": 2.4,
+      "note": "",
+      "actual": 0.47,
+      "mode": "machine",
+      "log_first": 0.056,
+      "log_total": 0.468,
+      "log_vs_timer": 0.004,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.056,
+          "level": "debug",
+          "message": "Загружена страница admin.html (раздел: admin)."
+        },
+        {
+          "t": 0.234,
+          "level": "debug",
+          "message": "Открыт раздел: verification."
+        },
+        {
+          "t": 0.468,
+          "level": "info",
+          "message": "Верификация подтверждена: Петрова Анна."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    },
+    {
+      "code": "C10",
+      "title": "Добавить услугу в справочник",
+      "chain": "M P B M P B P B H M T(7) H P B H M T(3) H P B",
+      "goms": 16.4,
+      "fixed_chain": "M P B M P B P B H M T(7) H P B H M T(3) H P B",
+      "fixed": 16.4,
+      "note": "",
+      "actual": 0.74,
+      "mode": "machine",
+      "log_first": 0.058,
+      "log_total": 0.734,
+      "log_vs_timer": 0.004,
+      "ops_total": 0,
+      "ops": [],
+      "steps": [],
+      "logs": [
+        {
+          "t": 0.058,
+          "level": "debug",
+          "message": "Загружена страница admin.html (раздел: admin)."
+        },
+        {
+          "t": 0.238,
+          "level": "debug",
+          "message": "Открыт раздел: refs."
+        },
+        {
+          "t": 0.47,
+          "level": "debug",
+          "message": "Открыто модальное окно: record-modal."
+        },
+        {
+          "t": 0.734,
+          "level": "info",
+          "message": "Справочник услуг: добавлена запись «Шампунь» (Груминг), 700 ₽."
+        }
+      ],
+      "errors": [],
+      "status": "ok",
+      "popup_log": ""
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "users": [
+    {
+      "user": "u_101",
+      "factor": 0.75,
+      "wall_s": 64.8,
+      "events": 46,
+      "summary": [
+        {
+          "session_id": "sess_x0ug8x59372",
+          "actor_id": "u_101",
+          "actor_role": "owner",
+          "task": "S1",
+          "started": "2026-11-15T11:22:40.114Z",
+          "finished": "2026-11-15T11:22:52.072Z",
+          "duration_s": 11.96
+        },
+        {
+          "session_id": "sess_ssegns72196",
+          "actor_id": "u_101",
+          "actor_role": "executor",
+          "task": "S2",
+          "started": "2026-11-15T11:22:52.620Z",
+          "finished": "2026-11-15T11:23:03.477Z",
+          "duration_s": 10.86
+        },
+        {
+          "session_id": "sess_g70zxu83599",
+          "actor_id": "u_101",
+          "actor_role": "support",
+          "task": "S3",
+          "started": "2026-11-15T11:23:03.998Z",
+          "finished": "2026-11-15T11:23:24.260Z",
+          "duration_s": 20.26
+        },
+        {
+          "session_id": "sess_tar4o804441",
+          "actor_id": "u_101",
+          "actor_role": "admin",
+          "task": "S4",
+          "started": "2026-11-15T11:23:24.859Z",
+          "finished": "2026-11-15T11:23:42.926Z",
+          "duration_s": 18.07
+        }
+      ],
+      "checks": [
+        {
+          "user": "u_101",
+          "check": "S1: заказ №132 появился в «Мои заказы»",
+          "ok": true,
+          "detail": "Выгул собаки №132 · Иван П. Оплачен 18.11.2026, 14:00–16:00 "
+        },
+        {
+          "user": "u_101",
+          "check": "S1: заказ оформлен и оплачен",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_101",
+          "check": "S2: кнопка заказа №128 перешла в «Принят»",
+          "ok": true,
+          "detail": "Принят"
+        },
+        {
+          "user": "u_101",
+          "check": "S2: активный заказ отмечен выполненным",
+          "ok": true,
+          "detail": "Заказ выполнен"
+        },
+        {
+          "user": "u_101",
+          "check": "S3: обращение T-339 закрыто, строка отмечена в очереди",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_101",
+          "check": "S4: запись «Груминг кошек» добавлена в справочник",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_101",
+          "check": "S4: заявка «Петрова Анна» верифицирована",
+          "ok": true,
+          "detail": "Верифицирован"
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "user": "u_102",
+      "factor": 0.9,
+      "wall_s": 78.6,
+      "events": 46,
+      "summary": [
+        {
+          "session_id": "sess_j83d9459374",
+          "actor_id": "u_102",
+          "actor_role": "owner",
+          "task": "S1",
+          "started": "2026-11-15T11:22:40.131Z",
+          "finished": "2026-11-15T11:22:54.569Z",
+          "duration_s": 14.44
+        },
+        {
+          "session_id": "sess_zsdwyl74694",
+          "actor_id": "u_102",
+          "actor_role": "executor",
+          "task": "S2",
+          "started": "2026-11-15T11:22:55.151Z",
+          "finished": "2026-11-15T11:23:08.557Z",
+          "duration_s": 13.41
+        },
+        {
+          "session_id": "sess_h8sv8488696",
+          "actor_id": "u_102",
+          "actor_role": "support",
+          "task": "S3",
+          "started": "2026-11-15T11:23:09.206Z",
+          "finished": "2026-11-15T11:23:33.418Z",
+          "duration_s": 24.21
+        },
+        {
+          "session_id": "sess_nh7xyu13540",
+          "actor_id": "u_102",
+          "actor_role": "admin",
+          "task": "S4",
+          "started": "2026-11-15T11:23:34.051Z",
+          "finished": "2026-11-15T11:23:56.765Z",
+          "duration_s": 22.71
+        }
+      ],
+      "checks": [
+        {
+          "user": "u_102",
+          "check": "S1: заказ №132 появился в «Мои заказы»",
+          "ok": true,
+          "detail": "Выгул собаки №132 · Иван П. Оплачен 18.11.2026, 14:00–16:00 "
+        },
+        {
+          "user": "u_102",
+          "check": "S1: заказ оформлен и оплачен",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_102",
+          "check": "S2: кнопка заказа №128 перешла в «Принят»",
+          "ok": true,
+          "detail": "Принят"
+        },
+        {
+          "user": "u_102",
+          "check": "S2: активный заказ отмечен выполненным",
+          "ok": true,
+          "detail": "Заказ выполнен"
+        },
+        {
+          "user": "u_102",
+          "check": "S3: обращение T-339 закрыто, строка отмечена в очереди",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_102",
+          "check": "S4: запись «Груминг кошек» добавлена в справочник",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_102",
+          "check": "S4: заявка «Петрова Анна» верифицирована",
+          "ok": true,
+          "detail": "Верифицирован"
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "user": "u_103",
+      "factor": 1.0,
+      "wall_s": 88.3,
+      "events": 46,
+      "summary": [
+        {
+          "session_id": "sess_7ixn7759348",
+          "actor_id": "u_103",
+          "actor_role": "owner",
+          "task": "S1",
+          "started": "2026-11-15T11:22:40.067Z",
+          "finished": "2026-11-15T11:22:56.569Z",
+          "duration_s": 16.5
+        },
+        {
+          "session_id": "sess_bz99l276712",
+          "actor_id": "u_103",
+          "actor_role": "executor",
+          "task": "S2",
+          "started": "2026-11-15T11:22:57.149Z",
+          "finished": "2026-11-15T11:23:12.703Z",
+          "duration_s": 15.55
+        },
+        {
+          "session_id": "sess_rsdhab92827",
+          "actor_id": "u_103",
+          "actor_role": "support",
+          "task": "S3",
+          "started": "2026-11-15T11:23:13.253Z",
+          "finished": "2026-11-15T11:23:41.594Z",
+          "duration_s": 28.34
+        },
+        {
+          "session_id": "sess_2tcqvp21718",
+          "actor_id": "u_103",
+          "actor_role": "admin",
+          "task": "S4",
+          "started": "2026-11-15T11:23:42.160Z",
+          "finished": "2026-11-15T11:24:06.408Z",
+          "duration_s": 24.25
+        }
+      ],
+      "checks": [
+        {
+          "user": "u_103",
+          "check": "S1: заказ №132 появился в «Мои заказы»",
+          "ok": true,
+          "detail": "Выгул собаки №132 · Иван П. Оплачен 18.11.2026, 14:00–16:00 "
+        },
+        {
+          "user": "u_103",
+          "check": "S1: заказ оформлен и оплачен",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_103",
+          "check": "S2: кнопка заказа №128 перешла в «Принят»",
+          "ok": true,
+          "detail": "Принят"
+        },
+        {
+          "user": "u_103",
+          "check": "S2: активный заказ отмечен выполненным",
+          "ok": true,
+          "detail": "Заказ выполнен"
+        },
+        {
+          "user": "u_103",
+          "check": "S3: обращение T-339 закрыто, строка отмечена в очереди",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_103",
+          "check": "S4: запись «Груминг кошек» добавлена в справочник",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_103",
+          "check": "S4: заявка «Петрова Анна» верифицирована",
+          "ok": true,
+          "detail": "Верифицирован"
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "user": "u_104",
+      "factor": 1.1,
+      "wall_s": 92.7,
+      "events": 46,
+      "summary": [
+        {
+          "session_id": "sess_nj9ury59431",
+          "actor_id": "u_104",
+          "actor_role": "owner",
+          "task": "S1",
+          "started": "2026-11-15T11:22:40.231Z",
+          "finished": "2026-11-15T11:22:57.807Z",
+          "duration_s": 17.58
+        },
+        {
+          "session_id": "sess_80qo6w77994",
+          "actor_id": "u_104",
+          "actor_role": "executor",
+          "task": "S2",
+          "started": "2026-11-15T11:22:58.706Z",
+          "finished": "2026-11-15T11:23:14.901Z",
+          "duration_s": 16.2
+        },
+        {
+          "session_id": "sess_8ptpk695048",
+          "actor_id": "u_104",
+          "actor_role": "support",
+          "task": "S3",
+          "started": "2026-11-15T11:23:15.650Z",
+          "finished": "2026-11-15T11:23:44.392Z",
+          "duration_s": 28.74
+        },
+        {
+          "session_id": "sess_zbwf9024517",
+          "actor_id": "u_104",
+          "actor_role": "admin",
+          "task": "S4",
+          "started": "2026-11-15T11:23:45.007Z",
+          "finished": "2026-11-15T11:24:10.902Z",
+          "duration_s": 25.89
+        }
+      ],
+      "checks": [
+        {
+          "user": "u_104",
+          "check": "S1: заказ №132 появился в «Мои заказы»",
+          "ok": true,
+          "detail": "Выгул собаки №132 · Иван П. Оплачен 18.11.2026, 14:00–16:00 "
+        },
+        {
+          "user": "u_104",
+          "check": "S1: заказ оформлен и оплачен",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_104",
+          "check": "S2: кнопка заказа №128 перешла в «Принят»",
+          "ok": true,
+          "detail": "Принят"
+        },
+        {
+          "user": "u_104",
+          "check": "S2: активный заказ отмечен выполненным",
+          "ok": true,
+          "detail": "Заказ выполнен"
+        },
+        {
+          "user": "u_104",
+          "check": "S3: обращение T-339 закрыто, строка отмечена в очереди",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_104",
+          "check": "S4: запись «Груминг кошек» добавлена в справочник",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_104",
+          "check": "S4: заявка «Петрова Анна» верифицирована",
+          "ok": true,
+          "detail": "Верифицирован"
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "user": "u_105",
+      "factor": 1.2,
+      "wall_s": 101.0,
+      "events": 46,
+      "summary": [
+        {
+          "session_id": "sess_savg3c59348",
+          "actor_id": "u_105",
+          "actor_role": "owner",
+          "task": "S1",
+          "started": "2026-11-15T11:22:40.147Z",
+          "finished": "2026-11-15T11:22:58.566Z",
+          "duration_s": 18.42
+        },
+        {
+          "session_id": "sess_nbjkxe78683",
+          "actor_id": "u_105",
+          "actor_role": "executor",
+          "task": "S2",
+          "started": "2026-11-15T11:22:59.354Z",
+          "finished": "2026-11-15T11:23:17.082Z",
+          "duration_s": 17.73
+        },
+        {
+          "session_id": "sess_j3ab0g97209",
+          "actor_id": "u_105",
+          "actor_role": "support",
+          "task": "S3",
+          "started": "2026-11-15T11:23:17.798Z",
+          "finished": "2026-11-15T11:23:50.886Z",
+          "duration_s": 33.09
+        },
+        {
+          "session_id": "sess_4p7ie731009",
+          "actor_id": "u_105",
+          "actor_role": "admin",
+          "task": "S4",
+          "started": "2026-11-15T11:23:51.585Z",
+          "finished": "2026-11-15T11:24:19.180Z",
+          "duration_s": 27.59
+        }
+      ],
+      "checks": [
+        {
+          "user": "u_105",
+          "check": "S1: заказ №132 появился в «Мои заказы»",
+          "ok": true,
+          "detail": "Выгул собаки №132 · Иван П. Оплачен 18.11.2026, 14:00–16:00 "
+        },
+        {
+          "user": "u_105",
+          "check": "S1: заказ оформлен и оплачен",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_105",
+          "check": "S2: кнопка заказа №128 перешла в «Принят»",
+          "ok": true,
+          "detail": "Принят"
+        },
+        {
+          "user": "u_105",
+          "check": "S2: активный заказ отмечен выполненным",
+          "ok": true,
+          "detail": "Заказ выполнен"
+        },
+        {
+          "user": "u_105",
+          "check": "S3: обращение T-339 закрыто, строка отмечена в очереди",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_105",
+          "check": "S4: запись «Груминг кошек» добавлена в справочник",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_105",
+          "check": "S4: заявка «Петрова Анна» верифицирована",
+          "ok": true,
+          "detail": "Верифицирован"
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "user": "u_106",
+      "factor": 1.35,
+      "wall_s": 112.6,
+      "events": 46,
+      "summary": [
+        {
+          "session_id": "sess_sublbx59458",
+          "actor_id": "u_106",
+          "actor_role": "owner",
+          "task": "S1",
+          "started": "2026-11-15T11:22:40.332Z",
+          "finished": "2026-11-15T11:23:01.246Z",
+          "duration_s": 20.91
+        },
+        {
+          "session_id": "sess_3ca8zf81371",
+          "actor_id": "u_106",
+          "actor_role": "executor",
+          "task": "S2",
+          "started": "2026-11-15T11:23:01.947Z",
+          "finished": "2026-11-15T11:23:21.863Z",
+          "duration_s": 19.92
+        },
+        {
+          "session_id": "sess_sifotc01990",
+          "actor_id": "u_106",
+          "actor_role": "support",
+          "task": "S3",
+          "started": "2026-11-15T11:23:22.578Z",
+          "finished": "2026-11-15T11:23:58.495Z",
+          "duration_s": 35.92
+        },
+        {
+          "session_id": "sess_cqy4nq38609",
+          "actor_id": "u_106",
+          "actor_role": "admin",
+          "task": "S4",
+          "started": "2026-11-15T11:23:59.284Z",
+          "finished": "2026-11-15T11:24:30.920Z",
+          "duration_s": 31.64
+        }
+      ],
+      "checks": [
+        {
+          "user": "u_106",
+          "check": "S1: заказ №132 появился в «Мои заказы»",
+          "ok": true,
+          "detail": "Выгул собаки №132 · Иван П. Оплачен 18.11.2026, 14:00–16:00 "
+        },
+        {
+          "user": "u_106",
+          "check": "S1: заказ оформлен и оплачен",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_106",
+          "check": "S2: кнопка заказа №128 перешла в «Принят»",
+          "ok": true,
+          "detail": "Принят"
+        },
+        {
+          "user": "u_106",
+          "check": "S2: активный заказ отмечен выполненным",
+          "ok": true,
+          "detail": "Заказ выполнен"
+        },
+        {
+          "user": "u_106",
+          "check": "S3: обращение T-339 закрыто, строка отмечена в очереди",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_106",
+          "check": "S4: запись «Груминг кошек» добавлена в справочник",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "user": "u_106",
+          "check": "S4: заявка «Петрова Анна» верифицирована",
+          "ok": true,
+          "detail": "Верифицирован"
+        }
+      ],
+      "page_errors": []
+    }
+  ]
+}

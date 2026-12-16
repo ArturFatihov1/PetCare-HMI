@@ -1,0 +1,24 @@
+2026-11-15T11:22:39.349Z actor=u_103 role=owner action=page_view object=page:index.html outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348
+
+2026-11-15T11:22:40.067Z actor=u_103 role=owner action=task_start object=task:S1 outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:42.948Z actor=u_103 role=owner action=login_select_account object=account:code_1 outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:43.005Z actor=u_103 role=owner action=page_view object=page:owner.html outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:45.812Z actor=u_103 role=owner action=order_service_click object=service:Выгул собаки outcome=success change.service=Выгул собаки change.provider=Иван П. change.price=1000 ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:47.994Z actor=u_103 role=owner action=set_field object=input:order-date outcome=success change.field=order-date change.value=2026-11-18 ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:49.940Z actor=u_103 role=owner action=go_to_payment object=order_form:order-modal outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:53.354Z actor=u_103 role=owner action=payment_click object=payment_form:payment-modal outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:53.354Z actor=u_103 role=owner action=payment_submit object=form:payment-form outcome=success change.card-number=4242 4242 4242 4242 change.card-exp=12/27 change.card-cvv=*** change.simulate-payment-error=False ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:53.366Z actor=u_103 role=owner action=open_view object=view:orders outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:56.569Z actor=u_103 role=owner action=task_end object=task:S1 outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348 task=S1
+
+2026-11-15T11:22:56.624Z actor=u_103 role=owner action=page_view object=page:index.html outcome=success ip=192.168.1.10 ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)" corr=sess_7ixn7759348
+
